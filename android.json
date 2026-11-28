@@ -1,8 +1,8 @@
 {
-  "version": "0.8.4",
-  "code": 804,
-  "url": "https://github.com/harshil-bansal/filesbolt-site/releases/download/android-v0.8.4/FilesBolt-0.8.4.apk",
-  "size": 10994101,
-  "sha256": "5bd6b3f79e42695440d96a8754fa4cac0926286697e20f9f59af047184d6f0ef",
-  "notes": "The gift email button now opens FilesBolt with your code filled in. Creating an account is smoother."
+  "version": "0.8.8",
+  "code": 808,
+  "url": "https://github.com/harshil-bansal/filesbolt-site/releases/download/android-v0.8.8/FilesBolt-0.8.8.apk",
+  "size": 53963199,
+  "sha256": "430e8adbe5779187bd921c9bd74831969df1baaff613bec3dbbd0adf59463f09",
+  "notes": "New: ID card copy, Split into sections, dark mode, and more home-screen widgets (big grid, one tool, scan). Bug fixes and improvements."
 }
