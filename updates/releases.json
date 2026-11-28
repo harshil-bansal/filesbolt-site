@@ -1,5 +1,10 @@
 [
  {
+  "version": "0.4.60",
+  "date": "2026-11-28",
+  "notes": "New: ID card copy puts the front and back of a card on one page at real size. Split now cuts a PDF into sections, like pages 1-18, then 19-23. Bug fixes and improvements."
+ },
+ {
   "version": "0.4.59",
   "date": "2026-11-27",
   "notes": "Sign in with Google, and a new tool: Make PDF searchable (find and copy text in scanned PDFs). Forms and certificates now keep their filled-in text when you turn them into images or edit them. Bug fixes and improvements."

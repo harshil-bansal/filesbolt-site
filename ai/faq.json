@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-27",
+ "updated": "2026-11-28",
  "faq": [
   {
    "question": "Do I need an account? What does it cost?",
@@ -7,7 +7,7 @@
   },
   {
    "question": "Can I use my account on more than one PC?",
-   "answer": "Your account works on one PC at a time. If you sign in on another PC, FilesBolt signs you out on the old one. Each account can be used on up to 3 different PCs. If you've replaced your PCs and can't sign in on a new one, contact us at filesbolt.com/contact and we'll reset your devices."
+   "answer": "Your account works on one PC at a time. If you sign in on another PC, FilesBolt signs you out on the old one. Each account can be used on up to 3 different PCs. If you've replaced your PCs and can't sign in on a new one, contact us and we'll reset your devices."
   },
   {
    "question": "Windows says \"Windows protected your PC\". Is it safe?",

@@ -1,7 +1,7 @@
 {
-  "version": "0.4.59",
-  "url": "https://github.com/harshil-bansal/filesbolt-site/releases/download/v0.4.59/FilesBolt-Setup-0.4.59.exe",
-  "size": 60994857,
-  "sha256": "9a73c9ae245e1066c3a5c58150a1d8df88d634c36bbb5c4ecf47db6f3773d7bc",
-  "notes": "Sign in with Google, and a new tool: Make PDF searchable (find and copy text in scanned PDFs). Forms and certificates now keep their filled-in text when you turn them into images or edit them. Bug fixes and improvements."
+  "version": "0.4.60",
+  "url": "https://github.com/harshil-bansal/filesbolt-site/releases/download/v0.4.60/FilesBolt-Setup-0.4.60.exe",
+  "size": 61009199,
+  "sha256": "41a62d5708507d5a83e6a2e1956cb60c84fa1de40008ddb6c3241e7cff7eedf9",
+  "notes": "New: ID card copy puts the front and back of a card on one page at real size. Split now cuts a PDF into sections, like pages 1-18, then 19-23. Bug fixes and improvements."
 }
