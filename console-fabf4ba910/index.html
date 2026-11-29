@@ -1274,6 +1274,22 @@ async function notesBox(el, email, title) {
   load();
 }
 
+/* ---------- consent history (terms, privacy, 18+, email choices) ---------- */
+async function consentBox(el, email) {
+  el.innerHTML = `<h3>Consent history</h3><p class="help" style="margin:0 0 8px">Proof of what this person agreed to, and when. Kept for legal records.</p><div class="clist"><p class="lead">Loading…</p></div>`;
+  const names = { terms: "Terms", privacy: "Privacy policy", age18: "18 or older", email_tips: "Tips and offers emails",
+                  email_monthly: "Monthly summary emails", email_trial: "Plan reminder emails" };
+  try {
+    const cs = await rpc("admin_consents", { p_email: email });
+    el.querySelector(".clist").innerHTML = cs.length ? `<div class="tablewrap"><table><thead><tr><th>What</th><th>Answer</th><th>When</th><th>How</th><th>From</th></tr></thead><tbody>` +
+      cs.map(c => `<tr><td>${esc(names[c.kind] || c.kind)}${c.version ? ` <span class="sub">version ${esc(c.version)}</span>` : ""}</td>
+        <td>${c.accepted ? (c.kind.startsWith("email_") ? "On" : "Accepted") : (c.kind.startsWith("email_") ? "Off" : "Declined")}</td>
+        <td class="nw">${esc(new Date(c.at).toLocaleString())}</td><td>${esc(c.source || "")}</td>
+        <td>${esc([c.platform, c.app_version, c.device].filter(Boolean).join(" · "))}${c.ip ? `<span class="sub">IP ${esc(c.ip)}</span>` : ""}</td></tr>`).join("") +
+      `</tbody></table></div>` : `<p class="lead" style="margin:0">Nothing recorded yet. Older accounts are asked to accept the Terms the next time they open the app.</p>`;
+  } catch (e) { el.querySelector(".clist").innerHTML = `<p class="msg bad">${esc(e.message)}</p>`; }
+}
+
 /* ---------- manage one account ---------- */
 $("#accRows").addEventListener("click", e => {
   const b = e.target.closest("button[data-manage]"); if (!b) return;
@@ -1342,7 +1358,9 @@ $("#accRows").addEventListener("click", e => {
     <div class="msg" data-f="msg" role="status"></div></div></td>`;
   tr.after(row);
   { const nb = document.createElement("div"); nb.className = "mbox"; nb.style.marginTop = "14px";
-    row.querySelector(".mwrap").appendChild(nb); notesBox(nb, a.email, "Notes"); }
+    row.querySelector(".mwrap").appendChild(nb); notesBox(nb, a.email, "Notes");
+    const cb = document.createElement("div"); cb.className = "mbox"; cb.style.marginTop = "14px";
+    row.querySelector(".mwrap").appendChild(cb); consentBox(cb, a.email); }
   const f = n => row.querySelector(`[data-f="${n}"]`);
   const syncKind = () => { const k = f("kind").value; f("days").hidden = f("dayslbl").hidden = k !== "days"; f("until").hidden = k !== "until"; };
   f("kind").onchange = syncKind;

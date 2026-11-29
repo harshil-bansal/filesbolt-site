@@ -139,6 +139,13 @@
 
   <!-- Account -->
   <div id="vAccount" hidden>
+    <section class="ac-card ac-wide" id="aTerms" hidden>
+      <h1>Please accept our Terms</h1>
+      <p class="ac-small">To keep using FilesBolt, please read and accept our <a href="/terms.html" target="_blank">Terms</a> and <a href="/privacy.html" target="_blank">Privacy policy</a>.</p>
+      <label class="ac-check"><input type="checkbox" id="aTermsOk"> I'm 18 or older, and I accept the Terms and Privacy policy</label>
+      <button class="ac-btn" type="button" id="aTermsGo" disabled>Accept</button>
+      <p class="ac-err" id="aTermsErr" role="alert"></p>
+    </section>
     <section class="ac-card ac-wide">
       <h1 id="aHello">Your account</h1>
       <p class="ac-small" id="aEmail"></p>
@@ -318,6 +325,15 @@
       return { title: "Free plan", note: Math.max(0, lim - used) + " of " + lim + " jobs left this month.", pro: false };
     }
 
+    $("aTermsOk").addEventListener("change", function () { $("aTermsGo").disabled = !$("aTermsOk").checked; });
+    $("aTermsGo").addEventListener("click", function () {
+      $("aTermsGo").disabled = true; $("aTermsErr").textContent = "";
+      rpc("accept_terms", { p_version: "2026-11", p_source: "website account page", p_platform: "web" }).then(function (r) {
+        if (!r || !r.ok) throw new Error((r && r.message) || "We couldn't save that. Please try again.");
+        $("aTerms").hidden = true;
+      }).catch(function (e) { $("aTermsErr").textContent = e.message; $("aTermsGo").disabled = false; });
+    });
+
     function loadAccount() {
       show("vLoading");
       return rpc("web_status").then(function (st) {
@@ -329,6 +345,7 @@
         $("aUpgrade").hidden = p.pro; showDisc(!p.pro);
         lastStatus = st;
         show("vAccount");
+        $("aTerms").hidden = !st.terms_needed;
         loadSub(st);
       }).catch(function (e) {
         if (e.code === "signed_out" || e.code === "401" || e.code === "403" || e.code === "account_deleted") { store.set("fb_rt", null); access = null; show("vSignin"); return; }
@@ -470,7 +487,7 @@
       if (pw.length < 8) return void ($("suErr").textContent = "Use at least 8 characters for your password.");
       if (!$("suAdult").checked) return void ($("suErr").textContent = "Accounts are for people 18 or older. You can still use FilesBolt without an account.");
       busy(b, true, "Creating account…");
-      call("POST", "/auth/v1/signup", { email: em, password: pw, data: Object.assign({ full_name: name.split(/\s+/).join(" ").slice(0, 80) }, $("suTips").checked ? { email_tips: true } : {}) })
+      call("POST", "/auth/v1/signup", { email: em, password: pw, data: Object.assign({ full_name: name.split(/\s+/).join(" ").slice(0, 80), terms: "2026-11", age18: true, app_version: "website" }, $("suTips").checked ? { email_tips: true } : {}) })
         .catch(function (e) { if (e.code !== "over_email_send_rate_limit") throw e; })
         .then(function () { signupEmail = em; $("codeText").textContent = "We sent a 6-digit code to " + em + ". Enter it to continue."; show("vCode"); $("cCode").focus(); })
         .catch(fail($("suErr")))
