@@ -1,8 +1,8 @@
 {
-  "version": "0.8.9",
-  "code": 809,
-  "url": "https://github.com/harshil-bansal/filesbolt-site/releases/download/android-v0.8.9/FilesBolt-0.8.9.apk",
-  "size": 53963203,
-  "sha256": "5606d2fa7a353b1647b1ef6f322fe50a0204aab436409c6901f08e954a4b89dc",
-  "notes": "New: see your support requests and our replies in the app, and reply right there.\nBug fixes and improvements."
+  "version": "0.9.0",
+  "code": 900,
+  "url": "https://github.com/harshil-bansal/filesbolt-site/releases/download/android-v0.9.0/FilesBolt-0.9.0.apk",
+  "size": 53979591,
+  "sha256": "13770b413a05d9331d3b8fb42b1f4fdc0c72974c85552a614c6d4c0eb585fe2a",
+  "notes": "See your support requests and our replies in the app, and reply from there.\nBug fixes and improvements."
 }
