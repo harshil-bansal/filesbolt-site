@@ -142,7 +142,7 @@ small.bad { color: var(--bad); }
 .hbar { display: grid; grid-template-columns: 130px 1fr 40px; gap: 8px; align-items: center; font-size: 13.5px; margin: 6px 0; }
 .hbar i { display: block; height: 10px; border-radius: 6px; background: var(--amber); }
 .mini { font-size: 13.5px; } .mini div { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--rule); }
-.mini div:last-child { border-bottom: 0; } .mini span { color: var(--muted); white-space: nowrap; }
+.mini div:last-child { border-bottom: 0; } .mini span { color: var(--muted); white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 900px) { .dgrid { grid-template-columns: 1fr; } }
 /* ---------- Support (Zendesk-style) ---------- */
 #sec-support { margin: -4px 0 0; }
@@ -248,6 +248,34 @@ tr.manage td { background: #FAFAFB; padding: 16px 18px 18px; }
 .below { margin-top: 20px; }
   .btn.sm { padding: 3px 8px; font-size: 12px; margin-left: 6px; }
 #adminView.setup-only > :not(#mfaSetup) { display: none !important; }
+
+/* account notes */
+.notes textarea { width: 100%; min-height: 64px; resize: vertical; }
+.notes .nrow { display: flex; gap: 8px; justify-content: flex-end; margin: 6px 0 10px; }
+.note-it { background: #FFFBEA; border: 1px solid #F3E3A6; border-radius: 9px; padding: 8px 10px; margin: 0 0 8px; font-size: 13.5px; }
+.note-it.pin { border-color: #E5B800; }
+.note-it p { margin: 0 0 4px; white-space: pre-wrap; word-break: break-word; color: var(--ink); }
+.note-it small { color: var(--muted); } .note-it button { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 12.5px; padding: 0 0 0 8px; }
+.note-it button:hover { color: var(--ink); text-decoration: underline; }
+/* phones (also the home-screen app) */
+@media (max-width: 640px) {
+  main { padding: 12px; }
+  .bar { padding: 10px 12px; gap: 8px; }
+  .bar b { white-space: nowrap; }
+  .bar .who { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+  #signout { white-space: nowrap; flex: 0 0 auto; }
+  .mini span { white-space: normal; text-align: right; }
+  .tools input, .tools .shrink, #accSearch, .zd-head input { max-width: none !important; width: 100%; margin-left: 0; }
+  .zd-head, .choice { flex-wrap: wrap; }
+  .choice .grow { white-space: normal; }
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .hbar { grid-template-columns: 96px minmax(0, 1fr) 34px; }
+  .mgrid, .dgrid3, .zd-two { grid-template-columns: 1fr; }
+  .zd-table { display: block; overflow-x: auto; }
+  .zd-tip { width: 88vw; }
+  .zd-msgs { max-height: none; }
+  h1 { font-size: 26px; }
+}
 </style>
 </head>
 <body>
@@ -1205,6 +1233,43 @@ async function accounts() {
 }
 $("#accSearch").addEventListener("input", () => { clearTimeout(accTimer); accTimer = setTimeout(accounts, 300); });
 
+/* ---------- account notes (shared by Accounts and Support) ---------- */
+async function notesBox(el, email, title) {
+  el.classList.add("notes");
+  el.innerHTML = `${title ? `<h3>${title}</h3>` : ""}<p class="help" style="margin:0 0 8px">Only admins see these. Shown on the account and on this person's tickets.</p>
+    <textarea maxlength="4000" placeholder="Add a note, e.g. promised a refund, VIP, prefers WhatsApp"></textarea>
+    <div class="nrow"><span class="msg" style="margin-right:auto"></span><button class="btn">Add note</button></div><div class="nlist"><p class="lead">Loading…</p></div>`;
+  const ta = el.querySelector("textarea"), btn = el.querySelector("button"), msg = el.querySelector(".msg"), list = el.querySelector(".nlist");
+  async function load() {
+    try {
+      const ns = await rpc("admin_notes", { p_email: email });
+      list.innerHTML = ns.length ? ns.map(n => `<div class="note-it${n.pinned ? " pin" : ""}" data-id="${n.id}"><p>${esc(n.body)}</p>
+        <small>${n.pinned ? "📌 " : ""}${esc(n.by)} · ${esc(fmt(n.at))}</small><button data-pin="${n.pinned ? 0 : 1}">${n.pinned ? "Unpin" : "Pin"}</button><button data-del>Delete</button></div>`).join("")
+        : `<p class="lead" style="margin:0">No notes yet.</p>`;
+    } catch (e) { list.innerHTML = `<p class="msg bad">${esc(e.message)}</p>`; }
+  }
+  btn.onclick = async () => {
+    const b = ta.value.trim(); if (!b) return;
+    btn.disabled = true; msg.className = "msg"; msg.textContent = "";
+    try { const r = await rpc("admin_add_note", { p_email: email, p_body: b });
+      if (!r.ok) throw new Error(r.message); ta.value = ""; await load(); }
+    catch (e) { msg.className = "msg bad"; msg.textContent = e.message; }
+    btn.disabled = false;
+  };
+  list.onclick = async e => {
+    const it = e.target.closest(".note-it"); if (!it) return;
+    const id = Number(it.dataset.id);
+    if (e.target.hasAttribute("data-del")) {
+      if (!confirm("Delete this note?")) return;
+      const r = await rpc("admin_delete_note", { p_id: id }); if (!r.ok) { alert(r.message); return; }
+    } else if (e.target.dataset.pin) {
+      await rpc("admin_pin_note", { p_id: id, p_pinned: e.target.dataset.pin === "1" });
+    } else return;
+    load();
+  };
+  load();
+}
+
 /* ---------- manage one account ---------- */
 $("#accRows").addEventListener("click", e => {
   const b = e.target.closest("button[data-manage]"); if (!b) return;
@@ -1272,6 +1337,8 @@ $("#accRows").addEventListener("click", e => {
     </div></div>`}
     <div class="msg" data-f="msg" role="status"></div></div></td>`;
   tr.after(row);
+  { const nb = document.createElement("div"); nb.className = "mbox"; nb.style.marginTop = "14px";
+    row.querySelector(".mwrap").appendChild(nb); notesBox(nb, a.email, "Notes"); }
   const f = n => row.querySelector(`[data-f="${n}"]`);
   const syncKind = () => { const k = f("kind").value; f("days").hidden = f("dayslbl").hidden = k !== "days"; f("until").hidden = k !== "until"; };
   f("kind").onchange = syncKind;
@@ -1719,6 +1786,8 @@ async function zdOpen(id) {
       `<h4>Interactions (${oth.length + 1})</h4><div class="it">${zdLetter(t.status)}<div><b>${esc(t.subject || "(no subject)")}</b><small>This ticket · ${esc(zdDate(t.created_at))}</small></div></div>` +
       oth.map(o => `<div class="it" data-open="${o.id}">${zdLetter(o.status)}<div><b>${esc(o.subject || "(no subject)")}</b><small>#${o.id} · ${esc(zdDate(o.created_at))}</small></div></div>`).join("") +
       (err.length ? `<h4>Recent app errors</h4>` + err.map(x => `<div style="font-size:13px;margin:0 0 8px"><b>${esc(fmt(x.at))}</b> · ${esc(x.version)}<br>${esc(x.message)}</div>`).join("") : "");
+    { const nb = document.createElement("div"); const h = document.createElement("h4"); h.textContent = "Notes";
+      $("#tcCust").insertBefore(nb, $("#tcCust").querySelector("h4")); $("#tcCust").insertBefore(h, nb); notesBox(nb, t.email); }
     const acct = $("#tcAcct"); if (acct) acct.onclick = ev => { ev.preventDefault(); history.replaceState(null, "", "#sec-accounts"); showSection("sec-accounts"); };
     const closed = t.status === "closed";
     $("#tcComp").querySelectorAll("textarea, button, select").forEach(x => x.disabled = closed);
