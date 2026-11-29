@@ -1,7 +1,7 @@
 {
-  "version": "0.4.61",
-  "url": "https://github.com/harshil-bansal/filesbolt-site/releases/download/v0.4.61/FilesBolt-Setup-0.4.61.exe",
-  "size": 61021422,
-  "sha256": "72f18e04ee31cb09a60502ce0e343ccda4dc53c2ff9dd02ca18e9f5346ea7ed7",
-  "notes": "New: see your support requests and our replies in Settings > Help, and reply from the app.\nA clearer, lighter glass look, in light and dark mode.\nBug fixes and improvements."
+  "version": "0.4.62",
+  "url": "https://github.com/harshil-bansal/filesbolt-site/releases/download/v0.4.62/FilesBolt-Setup-0.4.62.exe",
+  "size": 61068991,
+  "sha256": "6efa4f57159751dd68ac0c7df6d0a87b86bc7a1bcef1c15c9f97239a36e4921e",
+  "notes": "New tools: exam and form photos, passport photos, make a PDF smaller than a size, compare two PDFs and clean up scans.\nNew: watch folders, so new files in a folder are done for you automatically.\nBug fixes and improvements."
 }

@@ -1,5 +1,10 @@
 [
  {
+  "version": "0.4.62",
+  "date": "2026-11-29",
+  "notes": "New tools: exam and form photos, passport photos, make a PDF smaller than a size, compare two PDFs and clean up scans.\nNew: watch folders, so new files in a folder are done for you automatically.\nBug fixes and improvements."
+ },
+ {
   "version": "0.4.61",
   "date": "2026-11-29",
   "notes": "New: see your support requests and our replies in Settings > Help, and reply from the app.\nA clearer, lighter glass look, in light and dark mode.\nBug fixes and improvements."
