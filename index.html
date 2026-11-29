@@ -389,7 +389,7 @@
       </div>
     </div>
     <figure class="shot">
-      <img id="shot" src="img/app-light.png" width="1180" height="720" loading="lazy"
+      <img id="shot" src="img/app-light.webp" width="1180" height="720" loading="lazy"
            alt="The FilesBolt window: tools in a sidebar on the left and a list of six files on the right, ready to convert">
     </figure>
   </div>
@@ -522,7 +522,7 @@ fetch("/android.json", { cache: "no-store" }).then(function (r) { return r.json(
   var shot = document.getElementById("shot");
   document.querySelectorAll("[data-mode]").forEach(function (b) {
     b.addEventListener("click", function () {
-      shot.src = "img/app-" + b.dataset.mode + ".png";
+      shot.src = "img/app-" + b.dataset.mode + ".webp";
       document.querySelectorAll("[data-mode]").forEach(function (x) {
         x.setAttribute("aria-pressed", x === b ? "true" : "false");
       });
