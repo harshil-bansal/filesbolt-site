@@ -744,22 +744,26 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 let coupons = [], mode = "one", editing = null, lastMade = [];
 
-/* ---------- session (kept only for this browser tab; ends 12 hours after signing in) ---------- */
+/* ---------- session (kept only for this browser tab; ends 12 hours after signing in) ----------
+   The home-screen app (iPhone/Android "Add to Home Screen") is closed by the phone whenever it likes, which would end a
+   tab-only session every time; there it is kept on the device instead, still with the 12-hour limit and two-step. */
 const MAX_SESSION_MS = 12 * 60 * 60 * 1000;
+const STANDALONE = (() => { try { return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; } catch { return false; } })();
+const adminStore = (() => { try { return STANDALONE ? window.localStorage : window.sessionStorage; } catch { return window.sessionStorage; } })();
 const S = {
-  raw() { try { return JSON.parse(sessionStorage.getItem("fb_admin") || "null"); } catch { return null; } },
+  raw() { try { return JSON.parse(adminStore.getItem("fb_admin") || "null"); } catch { return null; } },
   get() {
     const s = S.raw();
     if (s && !(Date.now() - (s.signed_in_at || 0) < MAX_SESSION_MS)) { expire(s); return null; }
     return s;
   },
-  set(v) { try { v ? sessionStorage.setItem("fb_admin", JSON.stringify(v)) : sessionStorage.removeItem("fb_admin"); } catch {} },
+  set(v) { try { v ? adminStore.setItem("fb_admin", JSON.stringify(v)) : adminStore.removeItem("fb_admin"); } catch {} },
 };
 // Sign out for good (revoke the refresh token too) once 12 hours have passed since signing in.
 function expire(s) {
-  try { sessionStorage.removeItem("fb_admin"); } catch {}
+  try { adminStore.removeItem("fb_admin"); } catch {}
   fetch(U + "/auth/v1/logout?scope=local", { method: "POST", headers: { apikey: K, Authorization: "Bearer " + s.access_token } }).catch(() => {});
-  try { sessionStorage.setItem("fb_admin_note", "You were signed out because 12 hours have passed since you signed in. Please sign in again."); } catch {}
+  try { adminStore.setItem("fb_admin_note", "You were signed out because 12 hours have passed since you signed in. Please sign in again."); } catch {}
 }
 // Reload so no account data stays in the page after the sign-out.
 function checkExpiry() { if (S.raw() && !S.get()) location.reload(); }
@@ -894,7 +898,7 @@ async function show() {
   tsSync();
   $("#signout").hidden = !s;
   $("#who").textContent = s ? s.email : "";
-  let note = ""; try { note = sessionStorage.getItem("fb_admin_note") || ""; sessionStorage.removeItem("fb_admin_note"); } catch {}
+  let note = ""; try { note = adminStore.getItem("fb_admin_note") || ""; adminStore.removeItem("fb_admin_note"); } catch {}
   if (!s && note) $("#signinMsg").textContent = note;
   if (s) {
     let sec = null; try { sec = await rpc("admin_security"); } catch {}
