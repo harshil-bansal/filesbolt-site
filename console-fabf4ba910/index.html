@@ -1274,6 +1274,39 @@ async function notesBox(el, email, title) {
   load();
 }
 
+/* ---------- account history (sign-ups, sign-ins, plans, payments, coupons...) ---------- */
+async function historyBox(el, email) {
+  el.innerHTML = `<h3>History</h3><p class="help" style="margin:0 0 8px">Everything that happened on this account, newest first. Kept while the account exists.</p><div class="hlist"><p class="lead">Loading…</p></div>`;
+  const label = { signed_up: "Signed up", signed_in: "Signed in", email_confirmed: "Email confirmed", email_changed: "Email changed",
+    password_changed: "Password changed", plan_changed: "Plan changed", trial_changed: "Trial changed", deactivated: "Deactivated",
+    reactivated: "Reactivated", name_changed: "Name changed", renewal_on: "Renewal turned on", renewal_off: "Renewal turned off",
+    payment: "Payment", payment_status: "Payment status", refund: "Refund", receipt: "Receipt", coupon_redeemed: "Coupon used",
+    discount_used: "Discount used", joined_with_invite: "Joined with an invite", device_added: "New device", account_deleted: "Account deleted" };
+  const money = (a, c) => a == null ? "" : (c || "").toUpperCase() === "INR" ? "Rs " + (a / 100).toFixed(2) : (c || "").toUpperCase() + " " + (a / 100).toFixed(2);
+  const what = h => { const d = h.detail || {};
+    switch (h.kind) {
+      case "payment": return [d.provider, money(d.amount, d.currency), d.period, d.status].filter(Boolean).join(" · ") + (d.receipt ? ` · <a href="${esc(d.receipt)}" target="_blank" rel="noopener">receipt</a>` : "");
+      case "refund": return money(d.amount, d.currency) + (d.note ? " · " + esc(d.note) : "");
+      case "receipt": return d.receipt ? `<a href="${esc(d.receipt)}" target="_blank" rel="noopener">receipt</a>` : "";
+      case "plan_changed": return `${esc(d.from || "")} → ${esc(d.to || "")}${d.ends ? " until " + esc(fmt(d.ends)) : ""}`;
+      case "trial_changed": return d.to ? "ends " + esc(fmt(d.to)) : "";
+      case "coupon_redeemed": case "joined_with_invite": return esc(d.code || "");
+      case "discount_used": return esc(d.code || "") + " · " + money(d.amount, d.currency);
+      case "email_changed": return `${esc(d.from || "")} → ${esc(d.to || "")}`;
+      case "name_changed": return `${esc(d.from || "")} → ${esc(d.to || "")}`;
+      case "device_added": return esc([d.platform, d.name].filter(Boolean).join(" · "));
+      case "signed_up": return esc(d.provider || "");
+      case "signed_in": return d.two_step ? "with two-step" : "";
+      default: return ""; } };
+  try {
+    const hs = await rpc("admin_account_history", { p_email: email });
+    el.querySelector(".hlist").innerHTML = hs.length ? `<div class="tablewrap" style="max-height:420px;overflow:auto"><table><thead><tr><th>When</th><th>What</th><th>Details</th><th>By</th><th>From</th></tr></thead><tbody>` +
+      hs.map(h => `<tr><td class="nw">${esc(new Date(h.at).toLocaleString())}</td><td>${esc(label[h.kind] || h.kind)}</td><td>${what(h)}</td>
+        <td>${esc(h.actor || "")}</td><td>${h.ip ? esc(h.ip) : ""}${h.ua ? `<span class="sub">${esc(h.ua.slice(0, 60))}</span>` : ""}</td></tr>`).join("") +
+      `</tbody></table></div>` : `<p class="lead" style="margin:0">Nothing recorded yet.</p>`;
+  } catch (e) { el.querySelector(".hlist").innerHTML = `<p class="msg bad">${esc(e.message)}</p>`; }
+}
+
 /* ---------- consent history (terms, privacy, 18+, email choices) ---------- */
 async function consentBox(el, email) {
   el.innerHTML = `<h3>Consent history</h3><p class="help" style="margin:0 0 8px">Proof of what this person agreed to, and when. Kept for legal records.</p><div class="clist"><p class="lead">Loading…</p></div>`;
@@ -1360,7 +1393,9 @@ $("#accRows").addEventListener("click", e => {
   { const nb = document.createElement("div"); nb.className = "mbox"; nb.style.marginTop = "14px";
     row.querySelector(".mwrap").appendChild(nb); notesBox(nb, a.email, "Notes");
     const cb = document.createElement("div"); cb.className = "mbox"; cb.style.marginTop = "14px";
-    row.querySelector(".mwrap").appendChild(cb); consentBox(cb, a.email); }
+    row.querySelector(".mwrap").appendChild(cb); consentBox(cb, a.email);
+    const hb = document.createElement("div"); hb.className = "mbox"; hb.style.marginTop = "14px";
+    row.querySelector(".mwrap").appendChild(hb); historyBox(hb, a.email); }
   const f = n => row.querySelector(`[data-f="${n}"]`);
   const syncKind = () => { const k = f("kind").value; f("days").hidden = f("dayslbl").hidden = k !== "days"; f("until").hidden = k !== "until"; };
   f("kind").onchange = syncKind;
