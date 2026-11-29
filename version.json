@@ -1,7 +1,7 @@
 {
-  "version": "0.4.60",
-  "url": "https://github.com/harshil-bansal/filesbolt-site/releases/download/v0.4.60/FilesBolt-Setup-0.4.60.exe",
-  "size": 61009199,
-  "sha256": "41a62d5708507d5a83e6a2e1956cb60c84fa1de40008ddb6c3241e7cff7eedf9",
-  "notes": "New: ID card copy puts the front and back of a card on one page at real size. Split now cuts a PDF into sections, like pages 1-18, then 19-23. Bug fixes and improvements."
+  "version": "0.4.61",
+  "url": "https://github.com/harshil-bansal/filesbolt-site/releases/download/v0.4.61/FilesBolt-Setup-0.4.61.exe",
+  "size": 61021422,
+  "sha256": "72f18e04ee31cb09a60502ce0e343ccda4dc53c2ff9dd02ca18e9f5346ea7ed7",
+  "notes": "New: see your support requests and our replies in Settings > Help, and reply from the app.\nA clearer, lighter glass look, in light and dark mode.\nBug fixes and improvements."
 }
