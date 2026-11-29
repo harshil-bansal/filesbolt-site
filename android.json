@@ -1,8 +1,8 @@
 {
-  "version": "0.8.8",
-  "code": 808,
-  "url": "https://github.com/harshil-bansal/filesbolt-site/releases/download/android-v0.8.8/FilesBolt-0.8.8.apk",
-  "size": 53963199,
-  "sha256": "430e8adbe5779187bd921c9bd74831969df1baaff613bec3dbbd0adf59463f09",
-  "notes": "New: ID card copy, Split into sections, dark mode, and more home-screen widgets (big grid, one tool, scan). Bug fixes and improvements."
+  "version": "0.8.9",
+  "code": 809,
+  "url": "https://github.com/harshil-bansal/filesbolt-site/releases/download/android-v0.8.9/FilesBolt-0.8.9.apk",
+  "size": 53963203,
+  "sha256": "5606d2fa7a353b1647b1ef6f322fe50a0204aab436409c6901f08e954a4b89dc",
+  "notes": "New: see your support requests and our replies in the app, and reply right there.\nBug fixes and improvements."
 }
