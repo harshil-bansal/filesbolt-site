@@ -1,0 +1,32 @@
+# Server alert: every hour, checks that the accounts server, the website and the update files answer.
+# If anything fails 3 times in a row, this run fails and GitHub emails the repo owner.
+name: Health check
+on:
+  schedule:
+    - cron: "41 * * * *"
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check server, website and update files
+        run: |
+          S=https://aovtkaljtayxuxuzureh.supabase.co
+          K=sb_publishable_qK3cBBkyFVLg7FKiLfiYFQ_Q7Ss2Sf9
+          ok() {  # name, command printing an HTTP code, codes that count as healthy
+            for i in 1 2 3; do
+              c=$(eval "$2"); echo "$1: HTTP $c"
+              case " $3 " in *" $c "*) return 0;; esac
+              sleep 30
+            done
+            echo "::error::$1 is down (HTTP $c)"; return 1
+          }
+          fail=0
+          ok "Accounts server" "curl -s -o /dev/null -w '%{http_code}' -X POST $S/rest/v1/rpc/ping -H 'apikey: $K' -H 'Content-Type: application/json' -d '{}'" "200" || fail=1
+          ok "Sign-in service" "curl -s -o /dev/null -w '%{http_code}' $S/auth/v1/health -H 'apikey: $K'" "200" || fail=1
+          ok "Payments (checkout)" "curl -s -o /dev/null -w '%{http_code}' -X OPTIONS $S/functions/v1/checkout" "200 204 401 405" || fail=1
+          for p in / /version.json /android.json /pricing/; do
+            ok "Website $p" "curl -s -o /dev/null -w '%{http_code}' https://filesbolt.com$p" "200" || fail=1
+          done
+          curl -s https://filesbolt.com/version.json | python3 -c "import json,sys; v=json.load(sys.stdin)['version']; print('Windows update file says', v)" || { echo "::error::version.json is not valid"; fail=1; }
+          exit $fail
