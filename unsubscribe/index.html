@@ -48,7 +48,8 @@
     <script>
       (function () {
         var U = "https://aovtkaljtayxuxuzureh.supabase.co/rest/v1/rpc/", K = "sb_publishable_qK3cBBkyFVLg7FKiLfiYFQ_Q7Ss2Sf9";
-        var q = new URLSearchParams(location.search), e = q.get("e"), t = q.get("t");
+        // links may carry e and t after # (never sent to any server) or, in older emails, after ?
+        var h = new URLSearchParams(location.hash.slice(1)), q = h.get("t") ? h : new URLSearchParams(location.search), e = q.get("e"), t = q.get("t");
         try { history.replaceState(null, "", location.pathname); } catch (_) {}
         var m = document.getElementById("unsubMsg"), f = document.getElementById("prefs"), d = document.getElementById("pDone");
         var box = { tips: document.getElementById("pTips"), monthly: document.getElementById("pMonthly"), trial: document.getElementById("pTrial") };
