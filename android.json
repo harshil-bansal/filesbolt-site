@@ -1,8 +1,8 @@
 {
-  "version": "0.9.0",
-  "code": 900,
-  "url": "https://github.com/harshil-bansal/filesbolt-site/releases/download/android-v0.9.0/FilesBolt-0.9.0.apk",
-  "size": 53979591,
-  "sha256": "13770b413a05d9331d3b8fb42b1f4fdc0c72974c85552a614c6d4c0eb585fe2a",
-  "notes": "See your support requests and our replies in the app, and reply from there.\nBug fixes and improvements."
+  "version": "0.9.4",
+  "code": 904,
+  "url": "https://github.com/harshil-bansal/filesbolt-site/releases/download/android-v0.9.4/FilesBolt-0.9.4.apk",
+  "size": 54335971,
+  "sha256": "22b9ed1df327f9ab02f9e7212e7e912ed1f40dafa4a4e4e8398a43f79b368292",
+  "notes": "New home screen with search and favourites.\nWatch folders: FilesBolt can tidy new files for you automatically.\nMore tools: compare PDFs, passport and exam photos, Office to PDF and more."
 }
