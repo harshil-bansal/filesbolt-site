@@ -1,8 +1,8 @@
 {
-  "version": "0.4.62",
-  "code": 462,
-  "url": "https://github.com/harshil-bansal/filesbolt-site/releases/download/mac-v0.4.62/FilesBolt-0.4.62-mac.dmg",
-  "size": 85072376,
-  "sha256": "75a1c5dfe698d7fb82076b18232cbd15cfcc470467f298555be24f7ef0b22b08",
-  "notes": "FilesBolt is now on Mac: all your PDF, image and Excel tools, right in Finder's Quick Actions."
+  "version": "0.4.63",
+  "code": 463,
+  "url": "https://github.com/harshil-bansal/filesbolt-site/releases/download/mac-v0.4.63/FilesBolt-0.4.63-mac.dmg",
+  "size": 85075149,
+  "sha256": "68dcd4cb7175f83e6961d07adaabcf710aca1da588621359a8bc74e3713976e8",
+  "notes": "Fixes a crash that could happen a few seconds after opening FilesBolt."
 }
