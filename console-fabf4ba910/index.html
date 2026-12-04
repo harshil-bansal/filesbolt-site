@@ -6,6 +6,9 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<!-- never inside another site's frame (stops click-tricking); the page stays hidden unless it is the whole window -->
+<style id="noFrame">html{display:none !important}</style>
+<script>if (window.self === window.top) document.getElementById("noFrame").remove(); else try { window.top.location = window.self.location.href; } catch (e) {}</script>
 <title>FilesBolt admin</title>
 <link rel="icon" href="../img/favicon-32.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1000,9 +1003,10 @@ async function dashboard() {
     $("#dNewest").innerHTML = `<div class="mini">` + (d.newest || []).map(a =>
       `<div><b>${esc(a.name || a.email)}</b><span>${esc(dt(a.at))}</span></div>`).join("") + `</div>`;
     // errors per app version in the last 24 hours: a bad release shows up at once
-    const since = Date.now() - 864e5, byV = {};
+    // Object.create(null): versions and messages come from crash reports anyone can send ("__proto__" must stay a plain key)
+    const since = Date.now() - 864e5, byV = Object.create(null);
     (errs || []).filter(e => new Date(e.created_at) > since).forEach(e => {
-      const v = byV[e.app_version] = byV[e.app_version] || { n: 0, msgs: {} };
+      const v = byV[e.app_version] = byV[e.app_version] || { n: 0, msgs: Object.create(null) };
       v.n++; const m = String(e.message || e.kind).slice(0, 70); v.msgs[m] = (v.msgs[m] || 0) + 1;
     });
     const vs = Object.entries(byV).sort((x, y) => y[1].n - x[1].n);
@@ -1478,6 +1482,7 @@ const money = (minor, cur) => {
 };
 function payState(p) {
   if (p.status === "refunded") return '<span class="state paused">Refunded</span>';
+  if (p.status === "disputed") return '<span class="state paused">Chargeback</span>';
   if (p.status === "partly_refunded") return `<span class="state soon">Part refunded (${esc(money(p.refunded_amount, p.currency))})</span>`;
   return '<span class="state live">Paid</span>';
 }
@@ -1501,7 +1506,7 @@ async function loadPayments() {
       <td class="acts">
         ${p.receipt_url ? `<a class="btnlink" href="${esc(p.receipt_url)}" target="_blank" rel="noopener">Receipt</a>` : `<button data-pay="sync">Get receipt</button>`}
         ${p.invoice_pdf ? `<a class="btnlink" href="${esc(p.invoice_pdf)}" target="_blank" rel="noopener">Invoice PDF</a>` : ""}
-        ${p.status !== "refunded" ? `<button data-pay="refund">Refund…</button>` : ""}
+        ${p.status !== "refunded" && p.status !== "disputed" ? `<button data-pay="refund">Refund…</button>` : ""}
         ${p.subscription ? `<button data-pay="manage">Renewal…</button>` : ""}
       </td></tr>
       <tr class="payx" data-for="${p.id}" hidden><td colspan="6"></td></tr>`).join("")

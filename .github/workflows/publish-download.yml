@@ -1,5 +1,6 @@
 # Publishes a new Windows installer.
-# 1. Push FilesBolt-Setup-<version>.exe (and optionally NOTES.txt) to the "incoming" branch.
+# 1. Push FilesBolt-Setup-<version>.exe, its .sig file (from the build's release) and optionally NOTES.txt
+#    to the "incoming" branch.
 # 2. Run this workflow. It creates the release (with a stable FilesBolt-Setup.exe for the website
 #    button), writes version.json for the app's auto-updater, updates the version shown on the
 #    website, and removes the incoming branch.
@@ -35,6 +36,11 @@ jobs:
           echo "ver=$v" >> $GITHUB_OUTPUT
           echo "size=$size" >> $GITHUB_OUTPUT
           echo "sha=$sha" >> $GITHUB_OUTPUT
+          # the app only installs updates signed with FilesBolt's update key: the .sig made by the build must be here too
+          [ -f "$f.sig" ] || { echo "Missing $f.sig (the build makes it next to the file). Push it to this branch too."; exit 1; }
+          sig=$(tr -d ' \r\n' < "$f.sig")
+          [[ "$sig" =~ ^[A-Za-z0-9+/]{86}==$ ]] || { echo "$f.sig doesn't look like a signature"; exit 1; }
+          echo "sig=$sig" >> $GITHUB_OUTPUT
           d="EOF_$(openssl rand -hex 16)"; { echo "notes<<$d"; echo "$notes"; echo "$d"; } >> $GITHUB_OUTPUT
       - uses: softprops/action-gh-release@v2
         with:
@@ -53,6 +59,7 @@ jobs:
           VER: ${{ steps.f.outputs.ver }}
           SIZE: ${{ steps.f.outputs.size }}
           SHA: ${{ steps.f.outputs.sha }}
+          SIG: ${{ steps.f.outputs.sig }}
           FILE: ${{ steps.f.outputs.file }}
           NOTES: ${{ steps.f.outputs.notes }}
         run: |
@@ -64,6 +71,7 @@ jobs:
               "url": f"https://github.com/${{ github.repository }}/releases/download/v{v}/{os.environ['FILE']}",
               "size": size,
               "sha256": os.environ["SHA"],
+              "sig": os.environ["SIG"],
               "notes": os.environ.get("NOTES", "").strip(),
           }
           open("version.json", "w").write(json.dumps(info, indent=2) + "\n")

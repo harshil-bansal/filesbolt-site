@@ -42,7 +42,8 @@
     <script>
       (function () {
         var U = "https://aovtkaljtayxuxuzureh.supabase.co/rest/v1/rpc/", K = "sb_publishable_qK3cBBkyFVLg7FKiLfiYFQ_Q7Ss2Sf9";
-        var t = new URLSearchParams(location.search).get("t") || "";
+        // the link carries the token after # (never sent to any server); older links had it after ?
+        var t = new URLSearchParams(location.hash.slice(1)).get("t") || new URLSearchParams(location.search).get("t") || "";
         var m = document.getElementById("rMsg"), f = document.getElementById("rf"), d = document.getElementById("rDone"), b = document.getElementById("rGo");
         history.replaceState(null, "", location.pathname);  // keep the link out of the address bar and history
         // Free HaveIBeenPwned check: only the first 5 characters of the SHA-1 hash leave this page.
