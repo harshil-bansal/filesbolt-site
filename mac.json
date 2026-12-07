@@ -1,8 +1,9 @@
 {
-  "version": "0.4.63",
-  "code": 463,
-  "url": "https://github.com/harshil-bansal/filesbolt-site/releases/download/mac-v0.4.63/FilesBolt-0.4.63-mac.dmg",
-  "size": 85075149,
-  "sha256": "68dcd4cb7175f83e6961d07adaabcf710aca1da588621359a8bc74e3713976e8",
-  "notes": "Fixes a crash that could happen a few seconds after opening FilesBolt."
+  "version": "0.4.64",
+  "code": 464,
+  "url": "https://github.com/harshil-bansal/filesbolt-site/releases/download/mac-v0.4.64/FilesBolt-0.4.64-mac.dmg",
+  "size": 84765376,
+  "sha256": "1b1d5cce1b3244908009e36e57aa86a244ea473356d4e38c8b187a70213e386e",
+  "sig": "JmrridogY0PQjDPh731rsqOfs0XXeFOXdOQSgqCm4DtTatYqZwLLum9pD/nnOJDK9LpYXgpOE3vIE3M7qElsAA==",
+  "notes": "FilesBolt for Mac is now verified by Apple, so it opens without a security warning. Also opens .jfif photos."
 }
