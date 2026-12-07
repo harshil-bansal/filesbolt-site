@@ -404,3 +404,26 @@ details p { padding: 0 0 22px; color: var(--muted); max-width: 40em; }
   .a-spread .s1 { transform: translateX(calc(var(--d) * -1)); } .a-spread .s3 { transform: translateX(var(--d)); }
   .anim .sig path { stroke-dashoffset: 0; }
 }
+
+/* Download section: one card per device */
+.dl-head { display: flex; gap: 22px; align-items: center; }
+.dl-head h2 { margin: 0; }
+.dl-head p { margin: 6px 0 0; color: #C9CDD3; max-width: 40em; }
+.dl-grid { margin-top: 40px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.dl-card { display: flex; flex-direction: column; padding: 24px 22px 20px; border-radius: 16px; background: #1A1D22; box-shadow: inset 0 0 0 1px #2A2E35; }
+.dl-card.you { box-shadow: inset 0 0 0 2px #FFB800; }
+.dl-ic svg { width: 30px; height: 30px; fill: none; stroke: #fff; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.dl-card h3 { margin: 14px 0 4px; font-size: 21px; color: #fff; }
+.dl-card .beta { font-size: 12px; font-weight: 600; color: #121417; background: #FFB800; border-radius: 6px; padding: 2px 7px; vertical-align: middle; }
+.dl-req { margin: 0; font-size: 14px; color: #8A919C; }
+.dl-what { margin: 14px 0 20px; color: #C9CDD3; font-size: 15.5px; line-height: 1.45; flex: 1; }
+.download .dl-btn { display: block; text-align: center; padding: 13px 16px; font-size: 16px; background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.4); }
+.download .dl-btn:hover { background: rgba(255,255,255,.08); }
+.download .dl-card.you .dl-btn { background: #FFB800; color: #121417; border-color: #FFB800; }
+.download .dl-card.you .dl-btn:hover { background: #FFC633; }
+.download .dl-card.soon .dl-btn { opacity: .45; cursor: default; }
+.download .dl-card.soon .dl-btn:hover { background: transparent; }
+.dl-how { margin: 12px 0 0; min-height: 57px; font-size: 13px; line-height: 1.45; color: #8A919C; }
+.dl-foot { margin-top: 26px; font-size: 14px; color: #8A919C; }
+@media (max-width: 1100px) { .dl-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .dl-grid { grid-template-columns: 1fr; } .dl-head { align-items: flex-start; } .dl-logo { width: 48px; height: 48px; } }

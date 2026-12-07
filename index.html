@@ -407,33 +407,49 @@
 </section>
 
 <section id="download" class="download">
-  <div class="wrap dl-in">
-    <img class="dl-logo" src="img/logo.svg" alt="FilesBolt logo" width="96" height="96">
-    <div class="dl-copy">
-      <h2>FilesBolt for Windows</h2>
-      <dl class="dl-meta">
-        <div><dt>Updated</dt><dd data-date><time datetime="2026-11-29">November 29, 2026</time></dd></div>
-        <div><dt>Version</dt><dd data-ver>0.4.62</dd></div>
-        <div><dt>Works on</dt><dd>Windows 10 and 11</dd></div>
-        <div><dt>Size</dt><dd data-size>58 MB</dd></div>
-        <div><dt>Price</dt><dd>Free during our launch</dd></div>
-      </dl>
-      <a class="btn btn-big" href="#" data-download>Download FilesBolt</a>
-      <p class="dl-note">Run the setup and choose where to install it. Tick "Add to the right-click menu", then create your free account with your email. Nothing else needs to be installed.</p>
-      <div class="dl-android">
-        <h3>FilesBolt for Android <span class="beta">beta</span></h3>
-        <p>Merge, compress, convert and sign PDFs and photos on your phone, or share files straight to FilesBolt from WhatsApp, Gallery or Files. Same free account.</p>
-        <a class="btn btn-android" href="https://github.com/harshil-bansal/filesbolt-site/releases/download/android-v0.7.0/FilesBolt-0.7.0.apk" data-android>Download for Android<span data-android-ver> (0.7.0)</span></a>
-        <p class="dl-steps">Open the downloaded file on your phone. If Android asks, allow installing from your browser. If Play Protect shows a warning, tap <em>More details</em>, then <em>Install anyway</em>. After that, FilesBolt updates itself. Needs Android 10 or newer.</p>
+  <div class="wrap">
+    <div class="dl-head">
+      <img class="dl-logo" src="img/logo.svg" alt="FilesBolt logo" width="64" height="64">
+      <div>
+        <h2>Download FilesBolt</h2>
+        <p>Free during our launch, with every tool and no limits. One free account works on all your devices.</p>
       </div>
-      <div class="dl-android dl-mac">
-        <h3>FilesBolt for Mac <span class="beta">beta</span></h3>
-        <p>The same desktop app for Macs with Apple silicon (M1 or newer). Right-click files in Finder and choose <em>Quick Actions</em> to merge, compress or convert them. Same free account.</p>
-        <a class="btn btn-android" href="https://github.com/harshil-bansal/filesbolt-site/releases/download/mac-v0.4.64/FilesBolt-0.4.64-mac.dmg" data-mac>Download for Mac<span data-mac-ver> (0.4.64)</span></a>
-        <p class="dl-steps">Open the downloaded file and drag FilesBolt into Applications, then open it. macOS asks once if you want to open an app from the internet: click <em>Open</em>. FilesBolt adds its Quick Actions to Finder by itself and updates itself after that.</p>
-      </div>
-      <p class="dl-later">The iPhone version is on the way.</p>
     </div>
+    <div class="dl-grid">
+      <article class="dl-card" data-os="win">
+        <div class="dl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12.5" rx="1.8"/><path d="M8.5 20.5h7M12 16.5v4"/></svg></div>
+        <h3>Windows</h3>
+        <p class="dl-req">Windows 10 and 11 · <span data-ver>0.4.62</span> · <span data-size>58 MB</span></p>
+        <p class="dl-what">The full app plus FilesBolt in your right-click menu.</p>
+        <a class="btn dl-btn" href="#" data-download>Download for Windows</a>
+        <p class="dl-how">Run the setup and tick "Add to the right-click menu", then create your free account.</p>
+      </article>
+      <article class="dl-card" data-os="mac">
+        <div class="dl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="5" width="15" height="10.5" rx="1.6"/><path d="M2 18.5h20l-1.2 1.5H3.2z"/></svg></div>
+        <h3>Mac <span class="beta">beta</span></h3>
+        <p class="dl-req">Apple silicon (M1 or newer) · <span data-mac-ver>0.4.64</span></p>
+        <p class="dl-what">The same desktop app, with Quick Actions in Finder's right-click menu.</p>
+        <a class="btn dl-btn" href="https://github.com/harshil-bansal/filesbolt-site/releases/download/mac-v0.4.64/FilesBolt-0.4.64-mac.dmg" data-mac>Download for Mac</a>
+        <p class="dl-how">Open the file, drag FilesBolt into Applications and open it. If macOS asks, click <em>Open</em>.</p>
+      </article>
+      <article class="dl-card" data-os="android">
+        <div class="dl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.4"/><path d="M10.5 18.5h3"/></svg></div>
+        <h3>Android <span class="beta">beta</span></h3>
+        <p class="dl-req">Android 10 or newer · <span data-android-ver>0.9.4</span></p>
+        <p class="dl-what">Merge, compress, convert and sign on your phone, or share files to it from WhatsApp.</p>
+        <a class="btn dl-btn" href="https://github.com/harshil-bansal/filesbolt-site/releases/download/android-v0.7.0/FilesBolt-0.7.0.apk" data-android>Download for Android</a>
+        <p class="dl-how">Open the file on your phone. If Play Protect warns you, tap <em>More details</em>, then <em>Install anyway</em>.</p>
+      </article>
+      <article class="dl-card soon" data-os="ios">
+        <div class="dl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="12" height="16" rx="2"/><rect x="15.5" y="9" width="6" height="11" rx="1.6"/></svg></div>
+        <h3>iPhone and iPad</h3>
+        <p class="dl-req">Coming soon to the App Store</p>
+        <p class="dl-what">Merge, compress, convert, scan and sign PDFs and photos.</p>
+        <span class="btn dl-btn" aria-disabled="true">Coming soon</span>
+        <p class="dl-how">Your free account will work there too.</p>
+      </article>
+    </div>
+    <p class="dl-foot">Windows version updated <span data-date><time datetime="2026-11-29">November 29, 2026</time></span>. FilesBolt updates itself on every device, and your files never leave it.</p>
   </div>
 </section>
 
@@ -491,15 +507,22 @@
 </footer>
 
 <script>
-  // Mac: link and version come from mac.json, which each Mac release updates.
+  // Download cards: put the visitor's own device first.
+(function () {
+  var ua = navigator.userAgent, os = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? "ios"
+    : /Android/.test(ua) ? "android" : /Macintosh|Mac OS X/.test(ua) ? "mac" : "win";
+  var c = document.querySelector('.dl-card[data-os="' + os + '"]');
+  if (c) { c.classList.add("you"); c.parentNode.insertBefore(c, c.parentNode.firstChild); }
+})();
+// Mac: link and version come from mac.json, which each Mac release updates.
 fetch("/mac.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
   document.querySelectorAll("[data-mac]").forEach(function (a) { if (/^https:\/\/github\.com\/harshil-bansal\//.test(j.url || "")) a.href = j.url; });
-  document.querySelectorAll("[data-mac-ver]").forEach(function (x) { if (j.version) x.textContent = " (" + j.version + ")"; });
+  document.querySelectorAll("[data-mac-ver]").forEach(function (x) { if (j.version) x.textContent = j.version; });
 }).catch(function () {});
 // Android: link and version come from android.json, which each Android release updates.
 fetch("/android.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
   document.querySelectorAll("[data-android]").forEach(function (a) { if (/^https:\/\/github\.com\/harshil-bansal\//.test(j.url || "")) a.href = j.url; });
-  document.querySelectorAll("[data-android-ver]").forEach(function (x) { if (j.version) x.textContent = " (" + j.version + ")"; });
+  document.querySelectorAll("[data-android-ver]").forEach(function (x) { if (j.version) x.textContent = j.version; });
 }).catch(function () {});
 // One place to change the download link and version for every button on the page.
   var DOWNLOAD_URL = "https://github.com/harshil-bansal/filesbolt-site/releases/latest/download/FilesBolt-Setup.exe";
