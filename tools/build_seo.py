@@ -51,7 +51,7 @@ def page_shell(src, title, desc, canonical, body):
     head = re.sub(r"<title>.*?</title>", f"<title>{esc(title)}</title>", head)
     head = re.sub(r'<meta name="description"[^>]*>', f'<meta name="description" content="{esc(desc)}">', head)
     head = re.sub(r'<link rel="canonical"[^>]*>', f'<link rel="canonical" href="{canonical}">', head)
-    head = head.replace('href="img/', 'href="/img/').replace('src="img/', 'src="/img/').replace('href="style.css"', 'href="/style.css"')
+    head = head.replace('href="img/', 'href="/img/').replace('src="img/', 'src="/img/').replace('href="style.css?v=20261207b"', 'href="/style.css?v=20261207b"')
     head = head.replace("</head>", '<link rel="alternate" type="application/rss+xml" title="FilesBolt updates" href="/updates/feed.xml">\n</head>')
     foot = foot.replace('href="terms.html"', 'href="/terms.html"').replace('href="refunds.html"', 'href="/refunds.html"') \
         .replace('href="privacy.html"', 'href="/privacy.html"').replace('src="img/', 'src="/img/')
