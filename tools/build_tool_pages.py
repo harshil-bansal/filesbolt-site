@@ -68,7 +68,7 @@ PAGES = {
         intro="Right-click a PDF and choose <b>FilesBolt → Edit and sign</b>. Draw or type your signature once, place it, add "
               "text or today's date, and save. A signed copy is saved next to the original.",
         steps=["Right-click the PDF and choose FilesBolt → Edit and sign.", "Add your signature, text, date or check marks.",
-               "Click Save: a _signed copy appears next to the original."],
+               "Click Save: an _edited copy appears next to the original."],
         faq=[("Is my signature uploaded?", "No. It's saved only on your PC so you can reuse it."),
              ("Can I white out or move things on the page?", "Yes: whiteout, and Select lets you move, copy, delete or crop part of a page.")]),
     "split-pdf": dict(
@@ -143,6 +143,164 @@ PAGES.update({
 })
 
 
+# ---------------------------------------------------------------- "How it works" animation for each page
+# Rows: (icon, name, type). sel = rows that get selected; item = which FilesBolt menu entry is picked
+# (menus are the real right-click entries for that file type); add = new files that appear.
+PDF_MENU = ["Merge into one PDF", "Compress", "Convert to JPG", "Split into pages", "Edit and sign"]
+IMG_MENU = ["Merge into one PDF", "Convert to PDF", "Convert to JPG", "Compress", "Resize for email (under 500 KB)"]
+D = lambda **k: k
+DEMOS = {
+    "merge-pdf": D(rows=[("pdf", "Invoice 1042.pdf", "PDF"), ("img", "Receipt photo.jpg", "JPG"), ("pdf", "Delivery note.pdf", "PDF"),
+                         ("xls", "November orders.xlsx", "Excel")], menu=PDF_MENU,
+                   scenes=[dict(sel=[0, 1, 2], item=0, add=[("pdf", "Merged_2026-12-07_1102.pdf", "PDF")],
+                                title="Merged 3 files in 0.42 s", sub="Saved as Merged_2026-12-07_1102.pdf")]),
+    "compress-pdf": D(rows=[("pdf", "Scanned contract.pdf", "PDF"), ("pdf", "Brochure.pdf", "PDF"), ("img", "Site photo.jpg", "JPG")], menu=PDF_MENU,
+                      scenes=[dict(sel=[0], item=1, add=[("pdf", "Scanned contract_compressed.pdf", "PDF")],
+                                   title="Compressed: 4.8 MB to 1.1 MB", sub="Saved next to the original")]),
+    "pdf-to-jpg": D(rows=[("pdf", "Brochure.pdf", "PDF"), ("pdf", "Menu.pdf", "PDF"), ("img", "Logo.png", "PNG")], menu=PDF_MENU,
+                    scenes=[dict(sel=[0], item=2, add=[("dir", "Brochure_pages", "Folder")],
+                                 title="Converted 4 pages to JPG", sub="Saved in the Brochure_pages folder")]),
+    "jpg-to-pdf": D(rows=[("pdf", "Application form.pdf", "PDF"), ("img", "ID front.jpg", "JPG"), ("img", "ID back.jpg", "JPG")], menu=IMG_MENU,
+                    scenes=[dict(sel=[1, 2], item=1, add=[("pdf", "ID front.pdf", "PDF"), ("pdf", "ID back.pdf", "PDF")],
+                                 title="Converted 2 photos to PDF", sub="Saved in the same folder"),
+                            dict(sel=[1, 2], item=0, add=[("pdf", "Merged_2026-12-07_1104.pdf", "PDF")],
+                                 title="Merged 2 photos into one PDF", sub="Saved as Merged_2026-12-07_1104.pdf")]),
+    "resize-image": D(rows=[("img", "IMG_4410.jpg", "JPG"), ("img", "Passport photo.jpg", "JPG"), ("pdf", "Form.pdf", "PDF")], menu=IMG_MENU,
+                      scenes=[dict(sel=[0], item=4, add=[("img", "IMG_4410_resized.jpg", "JPG")],
+                                   title="Resized: 5.2 MB to 410 KB", sub="Small enough for email and forms")]),
+    "sign-pdf": D(rows=[("pdf", "Lease agreement.pdf", "PDF"), ("pdf", "Invoice 1042.pdf", "PDF"), ("img", "Photo.jpg", "JPG")], menu=PDF_MENU,
+                  edit="Lease agreement.pdf",
+                  scenes=[dict(sel=[0], item=4, edit=True, add=[("pdf", "Lease agreement_edited.pdf", "PDF")],
+                               title="Signed and saved", sub="Lease agreement_edited.pdf")]),
+    "split-pdf": D(rows=[("pdf", "Annual report.pdf", "PDF"), ("pdf", "Invoice 1042.pdf", "PDF"), ("xls", "Budget.xlsx", "Excel")], menu=PDF_MENU,
+                   scenes=[dict(sel=[0], item=3, add=[("dir", "Annual report_pages", "Folder")],
+                                title="Split into 12 pages", sub="Saved in the Annual report_pages folder")]),
+    "protect-pdf": D(rows=[("pdf", "Payslip November.pdf", "PDF"), ("pdf", "Tax return.pdf", "PDF"), ("img", "Photo.jpg", "JPG")],
+                     menu=["Merge into one PDF", "Compress", "Protect with a password", "Convert PDF to Word", "Edit and sign"],
+                     scenes=[dict(sel=[0], item=2, add=[("pdf", "Payslip November_protected.pdf", "PDF")],
+                                  title="Password added", sub="Only people with the password can open it")]),
+    "pdf-to-word": D(rows=[("pdf", "Offer letter.pdf", "PDF"), ("pdf", "Price list.pdf", "PDF"), ("img", "Photo.jpg", "JPG")],
+                     menu=["Merge into one PDF", "Compress", "Convert PDF to Word", "Convert PDF to Excel", "Edit and sign"],
+                     scenes=[dict(sel=[0], item=2, add=[("doc", "Offer letter.docx", "Word")],
+                                  title="Converted to Word", sub="Edit it in Word, then save it again")]),
+    "heic-to-jpg": D(rows=[("img", "IMG_2041.HEIC", "HEIC"), ("img", "IMG_2042.HEIC", "HEIC"), ("pdf", "Notes.pdf", "PDF")], menu=IMG_MENU,
+                     scenes=[dict(sel=[0, 1], item=2, add=[("img", "IMG_2041.jpg", "JPG"), ("img", "IMG_2042.jpg", "JPG")],
+                                  title="Converted 2 iPhone photos to JPG", sub="Open on any phone or PC")]),
+    "rotate-pdf": D(rows=[("pdf", "Scan 0412.pdf", "PDF"), ("pdf", "Invoice 1042.pdf", "PDF"), ("img", "Photo.jpg", "JPG")],
+                    menu=["Merge into one PDF", "Compress", "Rotate right", "Split into pages", "Edit and sign"],
+                    scenes=[dict(sel=[0], item=2, add=[("pdf", "Scan 0412_rotated.pdf", "PDF")],
+                                 title="Rotated every page", sub="Saved next to the original")]),
+    "combine-excel": D(rows=[("xls", "January.xlsx", "Excel"), ("xls", "February.xlsx", "Excel"), ("xls", "March.csv", "CSV")],
+                       menu=["Combine into one Excel file", "Split sheets into separate files", "Convert to CSV", "Convert CSV to Excel", "Make a ZIP"],
+                       scenes=[dict(sel=[0, 1, 2], item=0, add=[("xls", "Combined_2026-12-07_1106.xlsx", "Excel")],
+                                    title="Combined 3 files into one workbook", sub="One sheet per file")]),
+}
+
+
+def demo_html(slug):
+    d = DEMOS.get(slug)
+    if not d:
+        return ""
+    e = html.escape
+    first = d["scenes"][0]
+    rows = "".join(f'<div class="frow{" sel" if i in first["sel"] else ""}"><i class="ficon {ic}"></i><span>{e(n)}</span><span class="t">{e(t)}</span></div>'
+                   for i, (ic, n, t) in enumerate(d["rows"]))
+    m2 = "".join(f'<div class="mi{" go" if i == first["item"] else ""}">{e(x)}</div>' for i, x in enumerate(d["menu"]))
+    editor = ""
+    if d.get("edit"):
+        editor = (f'<div class="editor hide" hidden><div class="ed-bar"><img src="/img/logo.svg" alt="" width="16" height="16"><b>{e(d["edit"])}</b>'
+                  '<span class="ed-save">Save</span></div><div class="ed-page"><i class="h"></i><i></i><i></i><i class="s"></i><i></i><i class="s"></i>'
+                  '<div class="ed-line"></div><svg class="ed-sign" viewBox="0 0 120 44"><path d="M4 30c8-14 14-22 18-20s-6 26-2 26 10-20 16-20-2 16 2 16 '
+                  '8-12 12-12 0 10 4 10 10-8 16-12c4-2 8 0 14-2s12-6 20-8"/></svg></div></div>')
+    data = e(json.dumps(d["scenes"], ensure_ascii=False))
+    label = f'FilesBolt in the Windows right-click menu: {first["title"]}'
+    return f"""
+    <figure class="demo tool-demo" data-scenes="{data}" aria-label="{e(label)}">
+      <div class="desk" aria-hidden="true">
+        <div class="files"><div class="frow head"><span>Name</span><span>Type</span></div>{rows}</div>
+        <div class="menu m1"><div class="mi">Open</div><div class="mi">Share</div><div class="mi">Copy as path</div><div class="sep"></div>
+          <div class="mi fb"><img src="/img/logo.svg" alt="" width="16" height="16"><span>FilesBolt</span><span class="chev">›</span></div>
+          <div class="sep"></div><div class="mi">Properties</div></div>
+        <div class="menu m2">{m2}</div>{editor}
+        <div class="toast"><img src="/img/logo.svg" alt="" width="28" height="28"><div><strong>{e(first["title"])}</strong><span>{e(first["sub"])}</span></div></div>
+      </div>
+    </figure>
+    <script src="/demo.js" defer></script>"""
+
+
+# ---------------------------------------------------------------- "What it does" animation (documents, not menus)
+PHOTO = ('<svg class="ph" viewBox="0 0 92 70" aria-hidden="true"><rect width="92" height="70" rx="4" fill="#DCE8F7"/>'
+         '<circle cx="68" cy="18" r="8" fill="#F5B83D"/><path d="M0 70 30 34 50 56 62 44 92 70z" fill="#7FA7D9"/></svg>')
+LINES = '<i></i><i></i><i class="s"></i><i></i><i class="s"></i><i></i>'
+
+
+def card(kind, title, extra="", cls=""):
+    body = PHOTO if kind == "img" else ('<span class="grid"></span>' if kind == "xls" else LINES)
+    return f'<div class="pg {kind} {cls}"><b>{html.escape(title)}</b>{body}{extra}</div>'
+
+
+def it(cls, kind, title, label, extra="", pcls=""):
+    return f'<div class="it {cls}">{card(kind, title, extra, pcls)}<small>{html.escape(label)}</small></div>'
+
+
+def gather(items, res):
+    pos = ["g1", "g3"] if len(items) == 2 else ["g1", "g2", "g3"]
+    return "".join(it(c, *x) for c, x in zip(pos, items)) + it("res", *res)
+
+
+def spread(src, outs):
+    return it("src", *src) + "".join(it(c, *x) for c, x in zip(["s1", "s2", "s3"], outs))
+
+
+def one(before, after, kind="tf"):
+    return it("before", *before) + it("after", *after)
+
+
+TABS = '<em class="tabs"><s>Jan</s><s>Feb</s><s>Mar</s></em>'
+LOCK = ('<svg class="lock" viewBox="0 0 40 46" aria-hidden="true"><path class="shackle" d="M11 21v-7a9 9 0 0 1 18 0v7" fill="none" '
+        'stroke="#121417" stroke-width="4.5" stroke-linecap="round"/><rect x="4" y="20" width="32" height="24" rx="5" fill="#121417"/>'
+        '<circle cx="20" cy="31" r="3.5" fill="#FFB800"/></svg>')
+SIGN = ('<svg class="sig" viewBox="0 0 120 44" aria-hidden="true"><path d="M4 30c8-14 14-22 18-20s-6 26-2 26 10-20 16-20-2 16 2 16 '
+        '8-12 12-12 0 10 4 10 10-8 16-12c4-2 8 0 14-2s12-6 20-8"/></svg>')
+ANIMS = {
+    "merge-pdf": ("gather", gather([("pdf", "Invoice 1042", "Invoice 1042.pdf"), ("img", "Receipt", "Receipt photo.jpg"),
+                                    ("pdf", "Delivery note", "Delivery note.pdf")],
+                                   ("pdf", "Merged", "Merged_2026-12-07.pdf · 3 pages", "", "stack"))),
+    "jpg-to-pdf": ("gather", gather([("img", "ID front", "ID front.jpg"), ("img", "ID back", "ID back.jpg")],
+                                    ("pdf", "ID front + back", "One PDF · 2 pages", "", "stack"))),
+    "combine-excel": ("gather", gather([("xls", "January", "January.xlsx"), ("xls", "February", "February.xlsx"), ("xls", "March", "March.csv")],
+                                       ("xls", "Combined", "One workbook · 3 sheets", TABS, "stack"))),
+    "split-pdf": ("spread", spread(("pdf", "Annual report", "Annual report.pdf · 3 pages", "", "stack"),
+                                   [("pdf", "Page 1", "Annual report_page1.pdf"), ("pdf", "Page 2", "Annual report_page2.pdf"),
+                                    ("pdf", "Page 3", "Annual report_page3.pdf")])),
+    "pdf-to-jpg": ("spread", spread(("pdf", "Brochure", "Brochure.pdf · 3 pages", "", "stack"),
+                                    [("img", "Page 1", "Brochure_page1.jpg"), ("img", "Page 2", "Brochure_page2.jpg"),
+                                     ("img", "Page 3", "Brochure_page3.jpg")])),
+    "compress-pdf": ("shrink", one(("pdf", "Scanned contract", "Scanned contract.pdf · 4.8 MB"),
+                                   ("pdf", "Scanned contract", "Scanned contract_compressed.pdf · 1.1 MB"))),
+    "resize-image": ("shrink", one(("img", "IMG_4410", "IMG_4410.jpg · 5.2 MB"), ("img", "IMG_4410", "IMG_4410_resized.jpg · 410 KB"))),
+    "heic-to-jpg": ("swap", one(("img", "IMG_2041", "IMG_2041.HEIC · opens only on Apple", '<em class="tag">HEIC</em>'),
+                                ("img", "IMG_2041", "IMG_2041.jpg · opens everywhere", '<em class="tag ok">JPG</em>'))),
+    "pdf-to-word": ("swap", one(("pdf", "Offer letter", "Offer letter.pdf", '<em class="tag">PDF</em>'),
+                                ("doc", "Offer letter", "Offer letter.docx · edit it in Word", '<em class="tag w">W</em><span class="caret"></span>'))),
+    "rotate-pdf": ("turn", one(("pdf", "Scan 0412", "Scan 0412.pdf · sideways"), ("pdf", "Scan 0412", "Scan 0412_rotated.pdf · the right way up"))),
+    "protect-pdf": ("lock", one(("pdf", "Payslip", "Payslip November.pdf"), ("pdf", "Payslip", "Payslip November_protected.pdf · password needed", LOCK))),
+    "unlock-pdf": ("unlock", one(("pdf", "Bank statement", "Bank statement.pdf · locked", LOCK),
+                                 ("pdf", "Bank statement", "A copy without the password", ""))),
+    "watermark-pdf": ("stamp", one(("pdf", "Draft report", "Draft report.pdf"),
+                                   ("pdf", "Draft report", "CONFIDENTIAL on every page", '<em class="wm">CONFIDENTIAL</em>'))),
+    "sign-pdf": ("sign", one(("pdf", "Lease agreement", "Lease agreement.pdf", '<span class="sline"></span>'),
+                             ("pdf", "Lease agreement", "Lease agreement_edited.pdf · signed", '<span class="sline"></span>' + SIGN))),
+}
+
+
+def anim_html(slug):
+    a = ANIMS.get(slug)
+    if not a:
+        return ""
+    return f'\n    <figure class="anim a-{a[0]}" aria-hidden="true"><div class="stage">{a[1]}</div></figure>'
+
+
 def page(slug, p):
     url = f"https://filesbolt.com/{slug}/"
     head = TPL[:HEAD_END]
@@ -160,22 +318,23 @@ def page(slug, p):
     ]}
     head = head.replace("</head>", f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n</head>')
     steps = "".join(f"<li>{html.escape(s)}</li>" for s in p["steps"])
-    faq = "".join(f"<h3>{html.escape(q)}</h3><p>{html.escape(a)}</p>" for q, a in p["faq"])
-    others = " · ".join(f'<a href="/{s}/">{html.escape(PAGES[s]["h1"].split(",")[0])}</a>' for s in PAGES if s != slug)
+    faq = "".join(f"<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>" for q, a in p["faq"])
+    others = "".join(f'<a class="more-card" href="/{s}/"><b>{html.escape(PAGES[s]["h1"].split(",")[0])}</b>'
+                     f'<span>{html.escape(PAGES[s]["desc"].split(". ")[0].rstrip("."))}</span></a>' for s in PAGES if s != slug)
     body = f"""<main class="doc">
   <div class="wrap narrow">
     <h1>{html.escape(p['h1'])}</h1>
-    <p>{p['intro']}</p>
+    <p>{p['intro']}</p>{anim_html(slug)}
     <h2>How to do it</h2>
-    <ol>{steps}</ol>
+    <ol>{steps}</ol>{demo_html(slug)}
     <p><a class="btn" href="/#download">Download FilesBolt for Windows</a></p>
     <h2>Why offline?</h2>
     <p>Online PDF websites make you upload your files to their servers. FilesBolt does the same jobs on your own computer, so
     your contracts, IDs and invoices never leave it. It works without internet, with no file size limits and no waiting for uploads.</p>
     <h2>Questions</h2>
-    {faq}
+    <div class="qa">{faq}</div>
     <h2>More things FilesBolt does</h2>
-    <p>{others}</p>
+    <nav class="more" aria-label="More tools">{others}</nav>
   </div>
 </main>"""
     return head + body + TPL[FOOT_START:]
@@ -215,7 +374,7 @@ HI = {
         intro="PDF पर राइट-क्लिक करें और <b>FilesBolt → Edit and sign</b> चुनें। एक बार हस्ताक्षर बनाएँ, उसे रखें, टेक्स्ट या आज की "
               "तारीख जोड़ें और सेव करें।",
         steps=["PDF पर राइट-क्लिक करें और FilesBolt → Edit and sign चुनें।", "अपने हस्ताक्षर, टेक्स्ट या तारीख जोड़ें।",
-               "Save पर क्लिक करें: मूल फ़ाइल के पास _signed कॉपी बन जाती है।"],
+               "Save पर क्लिक करें: मूल फ़ाइल के पास _edited कॉपी बन जाती है।"],
         faq=[("क्या मेरे हस्ताक्षर अपलोड होते हैं?", "नहीं। वे सिर्फ़ आपके PC पर सेव रहते हैं।")]),
     "jpg-to-pdf": dict(
         title="फ़ोटो से PDF बनाएँ (JPG, HEIC)", h1="फ़ोटो से PDF बनाएँ, बिना अपलोड किए",
@@ -257,7 +416,7 @@ ES = {
         desc="Añade tu firma, texto, fechas y marcas a un PDF sin internet. Tu firma se queda en tu PC.",
         intro="Haz clic derecho en un PDF y elige <b>FilesBolt → Edit and sign</b>. Dibuja tu firma una vez, colócala, añade texto "
               "o la fecha de hoy y guarda.",
-        steps=["Clic derecho en el PDF: FilesBolt → Edit and sign.", "Añade tu firma, texto o fecha.", "Guarda: aparece una copia _signed junto al original."],
+        steps=["Clic derecho en el PDF: FilesBolt → Edit and sign.", "Añade tu firma, texto o fecha.", "Guarda: aparece una copia _edited junto al original."],
         faq=[("¿Se sube mi firma?", "No. Solo se guarda en tu PC para reutilizarla.")]),
     "jpg-to-pdf": dict(
         title="Fotos a PDF (JPG, HEIC) sin conexión", h1="Convierte fotos en PDF, sin subirlas",
@@ -280,7 +439,7 @@ if __name__ == "__main__":
         h = re.sub(r"<p>Online PDF websites.*?uploads\.</p>", "<p>ऑनलाइन PDF वेबसाइटें आपकी फ़ाइलें अपने सर्वर पर अपलोड करवाती हैं। "
                    "FilesBolt यही काम आपके अपने कंप्यूटर पर करता है, इसलिए आपके दस्तावेज़, ID और बिल कहीं नहीं जाते। "
                    "यह बिना इंटरनेट के भी चलता है।</p>", h, flags=re.S)
-        h = re.sub(r"<h2>More things FilesBolt does</h2>\s*<p>.*?</p>", "", h, flags=re.S)
+        h = re.sub(r"<h2>More things FilesBolt does</h2>\s*<nav class=\"more\".*?</nav>", "", h, flags=re.S)
         (d / "index.html").write_text(h, encoding="utf-8")
     print(len(HI), "Hindi pages")
 
@@ -302,6 +461,6 @@ if __name__ == "__main__":  # Spanish pages
         h = re.sub(r"<p>Online PDF websites.*?uploads\.</p>", "<p>Las webs de PDF en línea te hacen subir tus archivos a sus servidores. "
                    "FilesBolt hace lo mismo en tu propio ordenador, así que tus contratos, documentos de identidad y facturas no salen de él. "
                    "Funciona sin internet.</p>", h, flags=re.S)
-        h = re.sub(r"<h2>More things FilesBolt does</h2>\s*<p>.*?</p>", "", h, flags=re.S)
+        h = re.sub(r"<h2>More things FilesBolt does</h2>\s*<nav class=\"more\".*?</nav>", "", h, flags=re.S)
         (d / "index.html").write_text(h, encoding="utf-8")
     print(len(ES), "Spanish pages")

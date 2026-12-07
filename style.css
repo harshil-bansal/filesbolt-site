@@ -277,3 +277,130 @@ details p { padding: 0 0 22px; color: var(--muted); max-width: 40em; }
 .download .btn-android { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.4); }
 .download .btn-android:hover { background: rgba(255,255,255,.08); }
 .dl-steps { font-size: 14px; color: #A9AFB8 !important; margin-top: 12px !important; }
+
+/* Tool pages: "how it works" animation, fold-out questions, other tools as cards */
+.ficon.doc { background: #2B579A; }
+.ficon.dir { background: #E8B33A; border-radius: 2px; height: 13px; width: 17px; }
+.tool-demo { margin: 32px 0 8px; }
+.tool-demo .desk { height: 400px; }
+.tool-demo .m1 { left: 150px; }
+.tool-demo .m2 { left: 342px; width: 236px; }
+.tool-demo .editor { margin-top: -140px; }
+.doc .qa { margin-top: 16px; }
+.doc .qa summary { font-size: 17px; padding: 16px 40px 16px 0; }
+.doc .qa details p { margin-top: 0; padding-bottom: 18px; }
+.more { margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+.more-card { display: block; text-decoration: none; padding: 16px 18px; border-radius: var(--radius); background: var(--mist);
+  box-shadow: inset 0 0 0 1px transparent; transition: box-shadow .15s, background .15s; }
+.more-card:hover { background: #fff; box-shadow: inset 0 0 0 1px var(--rule), 0 6px 18px rgba(18,20,23,.08); }
+.more-card b { display: block; color: var(--ink); font-size: 16px; line-height: 1.3; }
+.more-card span { display: block; margin-top: 4px; color: var(--muted); font-size: 14px; line-height: 1.4; }
+
+/* Home: the list of free tool guides above the footer */
+.guides { padding: 56px 0 40px; border-top: 1px solid var(--mist); }
+.guides h2 { font-size: 22px; }
+.guides-list { margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px 24px; }
+.guides-list a { text-decoration: none; color: var(--text); font-size: 15.5px; padding: 6px 0; border-bottom: 1px solid var(--mist); }
+.guides-list a:hover { color: var(--ink); border-color: var(--ink); }
+
+@media (max-width: 640px) {
+  .tool-demo .desk { height: 380px; padding: 14px; }
+  .tool-demo .m1 { left: 30px; }
+  .tool-demo .m2 { left: 70px; width: 220px; }
+  .tool-demo .toast { left: 14px; right: 14px; bottom: 14px; }
+}
+
+/* Tool pages: "what it does" animation with real-looking documents */
+.anim { margin: 28px 0 8px; }
+.anim .stage { --d: 200px; position: relative; height: 300px; background: var(--mist); border-radius: 16px; overflow: hidden; }
+.anim .it { position: absolute; left: 50%; top: 42px; width: 120px; margin-left: -60px; animation: 7s ease-in-out infinite both; }
+.anim .it small { position: absolute; top: 170px; left: 50%; width: 230px; margin-left: -115px; text-align: center;
+  font-size: 13px; line-height: 1.35; color: var(--muted); }
+.anim .pg { position: relative; width: 120px; height: 156px; background: #fff; border-radius: 6px; padding: 16px 12px 10px;
+  box-shadow: 0 1px 2px rgba(18,20,23,.08), 0 8px 22px rgba(18,20,23,.10); overflow: hidden; }
+.anim .pg::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: #D93A3A; }
+.anim .pg.img::before { background: #3A7BD5; } .anim .pg.doc::before { background: #2B579A; } .anim .pg.xls::before { background: #1F7A45; }
+.anim .pg b { display: block; font-size: 11px; line-height: 1.2; color: var(--ink); margin-bottom: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.anim .pg i { display: block; height: 6px; border-radius: 3px; background: #E3E6EA; margin: 0 0 7px; }
+.anim .pg i.s { width: 62%; }
+.anim .pg .ph { display: block; width: 100%; height: auto; border-radius: 4px; }
+.anim .pg .grid { display: block; height: 96px; border: 1px solid #CFE3D6; border-radius: 3px;
+  background: repeating-linear-gradient(0deg, #CFE3D6 0 1px, transparent 1px 16px), repeating-linear-gradient(90deg, #CFE3D6 0 1px, transparent 1px 32px); }
+.anim .pg.stack { box-shadow: 5px 5px 0 -1px #fff, 5px 5px 0 0 var(--rule), 10px 10px 0 -1px #fff, 10px 10px 0 0 var(--rule), 0 10px 26px rgba(18,20,23,.12); overflow: visible; }
+.anim .tabs { position: absolute; left: 6px; bottom: 6px; display: flex; gap: 3px; font-style: normal; }
+.anim .tabs s { text-decoration: none; font-size: 9px; padding: 1px 5px; border-radius: 3px; background: #E7F2EB; color: #1F7A45; }
+.anim .tag { position: absolute; right: 8px; bottom: 8px; font-style: normal; font-size: 10px; font-weight: 700; padding: 2px 6px;
+  border-radius: 4px; background: #D93A3A; color: #fff; }
+.anim .tag.ok { background: #3A7BD5; } .anim .tag.w { background: #2B579A; }
+.anim .caret { position: absolute; left: 58px; top: 81px; width: 2px; height: 12px; background: #2B579A; animation: fbBlink 1s steps(1) infinite; }
+.anim .lock { position: absolute; left: 50%; top: 46px; width: 40px; margin-left: -20px; }
+.anim .wm { position: absolute; left: -10px; right: -10px; top: 64px; text-align: center; transform: rotate(-30deg); font-style: normal;
+  font-weight: 800; font-size: 15px; letter-spacing: .04em; color: rgba(217,58,58,.55); }
+.anim .sline { position: absolute; left: 12px; right: 40px; bottom: 26px; height: 1px; background: #9AA1AB; }
+.anim .sig { position: absolute; left: 10px; bottom: 24px; width: 80px; }
+.anim .sig path { fill: none; stroke: #1B3A8A; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 220; stroke-dashoffset: 220; }
+@keyframes fbBlink { 50% { opacity: 0; } }
+
+/* many into one */
+.a-gather .g1 { animation-name: fbG1; } .a-gather .g2 { animation-name: fbG2; } .a-gather .g3 { animation-name: fbG3; }
+.a-gather .it:not(.res) small, .a-spread .s1 small, .a-spread .s3 small { animation: fbLbl 7s ease-in-out infinite both; }
+.a-gather .res { animation-name: fbRes; }
+@keyframes fbG1 { 0% { transform: translateX(calc(var(--d) * -1)) rotate(-3deg); opacity: 0 } 6%, 28% { transform: translateX(calc(var(--d) * -1)) rotate(-3deg); opacity: 1 }
+  50% { transform: translate(-6px, -4px) rotate(-4deg); opacity: 1 } 56%, 100% { transform: translate(-6px, -4px) rotate(-4deg); opacity: 0 } }
+@keyframes fbG2 { 0% { transform: none; opacity: 0 } 6%, 28% { opacity: 1 } 50% { transform: translateY(-2px); opacity: 1 } 56%, 100% { opacity: 0 } }
+@keyframes fbG3 { 0% { transform: translateX(var(--d)) rotate(3deg); opacity: 0 } 6%, 28% { transform: translateX(var(--d)) rotate(3deg); opacity: 1 }
+  50% { transform: translate(6px, 4px) rotate(4deg); opacity: 1 } 56%, 100% { transform: translate(6px, 4px) rotate(4deg); opacity: 0 } }
+@keyframes fbLbl { 0%, 34% { opacity: 1 } 44%, 100% { opacity: 0 } }
+@keyframes fbRes { 0%, 52% { transform: scale(.85); opacity: 0 } 62%, 90% { transform: scale(1); opacity: 1 } 100% { transform: scale(1); opacity: 0 } }
+
+/* one into many */
+.a-spread .src { animation-name: fbSrc; }
+.a-spread .s1 { animation-name: fbS1; } .a-spread .s2 { animation-name: fbS2; } .a-spread .s3 { animation-name: fbS3; }
+.a-spread .s1 small, .a-spread .s3 small { animation-name: fbLblIn; }
+@keyframes fbSrc { 0% { opacity: 0 } 6%, 28% { opacity: 1; transform: none } 37%, 100% { opacity: 0; transform: scale(.95) } }
+@keyframes fbS1 { 0%, 38% { transform: none; opacity: 0 } 44% { opacity: 1; transform: none } 64%, 90% { transform: translateX(calc(var(--d) * -1)); opacity: 1 } 100% { transform: translateX(calc(var(--d) * -1)); opacity: 0 } }
+@keyframes fbS2 { 0%, 38% { opacity: 0 } 44%, 90% { opacity: 1 } 100% { opacity: 0 } }
+@keyframes fbS3 { 0%, 38% { transform: none; opacity: 0 } 44% { opacity: 1; transform: none } 64%, 90% { transform: translateX(var(--d)); opacity: 1 } 100% { transform: translateX(var(--d)); opacity: 0 } }
+@keyframes fbLblIn { 0%, 52% { opacity: 0 } 62%, 100% { opacity: 1 } }
+
+/* one file changes: before fades out, after fades in with its own effect */
+.anim .before { animation-name: fbBefore; }
+.anim .after { animation-name: fbAfter; }
+@keyframes fbBefore { 0% { opacity: 0 } 6%, 38% { opacity: 1 } 46%, 100% { opacity: 0 } }
+@keyframes fbAfter { 0%, 44% { opacity: 0 } 52%, 90% { opacity: 1 } 100% { opacity: 0 } }
+.a-shrink .after .pg { animation: fbShrink 7s ease-in-out infinite both; transform-origin: 50% 100%; }
+@keyframes fbShrink { 0%, 46% { transform: scale(1) } 62%, 100% { transform: scale(.72) } }
+.a-swap .after .pg { animation: fbFlip 7s ease-in-out infinite both; }
+@keyframes fbFlip { 0%, 44% { transform: rotateY(90deg) } 54%, 100% { transform: rotateY(0) } }
+.a-turn .before .pg { transform: rotate(90deg); }
+.a-turn .after .pg { animation: fbTurn 7s ease-in-out infinite both; }
+.a-turn .before { animation-name: fbBeforeTurn; }
+@keyframes fbBeforeTurn { 0% { opacity: 0 } 6%, 40% { opacity: 1 } 41%, 100% { opacity: 0 } }
+@keyframes fbTurn { 0%, 40% { transform: rotate(90deg) } 58%, 100% { transform: rotate(0) } }
+.a-turn .after { animation-name: fbAfterTurn; }
+@keyframes fbAfterTurn { 0%, 40% { opacity: 0 } 41%, 90% { opacity: 1 } 100% { opacity: 0 } }
+.a-lock .after .lock { animation: fbLockIn 7s ease-in-out infinite both; }
+@keyframes fbLockIn { 0%, 46% { transform: translateY(-60px); opacity: 0 } 58%, 100% { transform: none; opacity: 1 } }
+.a-lock .after .pg i, .a-lock .after .pg b { filter: blur(2.5px); }
+.a-unlock .before .pg i, .a-unlock .before .pg b { filter: blur(2.5px); }
+.a-unlock .before .shackle { animation: fbShackle 7s ease-in-out infinite both; }
+@keyframes fbShackle { 0%, 24% { transform: none } 34%, 100% { transform: translateY(-6px) } }
+.a-stamp .after .wm { animation: fbStamp 7s ease-in-out infinite both; }
+@keyframes fbStamp { 0%, 48% { transform: rotate(-30deg) scale(1.8); opacity: 0 } 58%, 100% { transform: rotate(-30deg) scale(1); opacity: 1 } }
+.a-sign .before { animation-name: fbBeforeTurn; } .a-sign .after { animation-name: fbAfterTurn; }
+.a-sign .after .sig path { animation: fbDraw 7s ease-in-out infinite both; }
+@keyframes fbDraw { 0%, 42% { stroke-dashoffset: 220 } 66%, 100% { stroke-dashoffset: 0 } }
+
+@media (max-width: 640px) {
+  .anim .stage { --d: 112px; height: 280px; }
+  .anim .it { transform-origin: 50% 0; top: 34px; }
+  .anim .it .pg { transform: scale(.82); transform-origin: 50% 0; }
+  .anim .it small { top: 146px; width: 108px; margin-left: -54px; font-size: 11.5px; }
+  .a-gather .res small, .anim .before small, .anim .after small, .a-spread .src small { width: 260px; margin-left: -130px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anim .it, .anim .it *, .anim .it small { animation: none !important; }
+  .a-gather .it:not(.res), .a-spread .src, .anim .before { opacity: 0; }
+  .a-spread .s1 { transform: translateX(calc(var(--d) * -1)); } .a-spread .s3 { transform: translateX(var(--d)); }
+  .anim .sig path { stroke-dashoffset: 0; }
+}

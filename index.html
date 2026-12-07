@@ -426,7 +426,13 @@
         <a class="btn btn-android" href="https://github.com/harshil-bansal/filesbolt-site/releases/download/android-v0.7.0/FilesBolt-0.7.0.apk" data-android>Download for Android<span data-android-ver> (0.7.0)</span></a>
         <p class="dl-steps">Open the downloaded file on your phone. If Android asks, allow installing from your browser. If Play Protect shows a warning, tap <em>More details</em>, then <em>Install anyway</em>. After that, FilesBolt updates itself. Needs Android 10 or newer.</p>
       </div>
-      <p class="dl-later">Mac and iPhone versions are on the way.</p>
+      <div class="dl-android dl-mac">
+        <h3>FilesBolt for Mac <span class="beta">beta</span></h3>
+        <p>The same desktop app for Macs with Apple silicon (M1 or newer). Right-click files in Finder and choose <em>Quick Actions</em> to merge, compress or convert them. Same free account.</p>
+        <a class="btn btn-android" href="https://github.com/harshil-bansal/filesbolt-site/releases/download/mac-v0.4.64/FilesBolt-0.4.64-mac.dmg" data-mac>Download for Mac<span data-mac-ver> (0.4.64)</span></a>
+        <p class="dl-steps">Open the downloaded file and drag FilesBolt into Applications, then open it. macOS asks once if you want to open an app from the internet: click <em>Open</em>. FilesBolt adds its Quick Actions to Finder by itself and updates itself after that.</p>
+      </div>
+      <p class="dl-later">The iPhone version is on the way.</p>
     </div>
   </div>
 </section>
@@ -467,7 +473,7 @@
 
 </main>
 
-<nav class="wrap guides" aria-label="Guides" style="padding:18px 0;font-size:14px;display:flex;flex-wrap:wrap;gap:6px 16px"><a href="/merge-pdf/">Merge PDF</a> <a href="/compress-pdf/">Compress PDF</a> <a href="/split-pdf/">Split PDF</a> <a href="/pdf-to-jpg/">PDF to JPG</a> <a href="/jpg-to-pdf/">JPG to PDF</a> <a href="/resize-image/">Resize image</a> <a href="/sign-pdf/">Sign PDF</a> <a href="/protect-pdf/">Protect PDF</a> <a href="/pdf-to-word/">PDF to Word</a> <a href="/heic-to-jpg/">HEIC to JPG</a> <a href="/rotate-pdf/">Rotate PDF</a> <a href="/watermark-pdf/">Watermark PDF</a> <a href="/combine-excel/">Combine Excel</a> <a href="/unlock-pdf/">Unlock PDF</a></nav>
+<nav class="guides" aria-label="Free tool guides"><div class="wrap"><h2>Free tools, all offline</h2><div class="guides-list"><a href="/merge-pdf/">Merge PDF</a><a href="/compress-pdf/">Compress PDF</a><a href="/split-pdf/">Split PDF</a><a href="/pdf-to-jpg/">PDF to JPG</a><a href="/jpg-to-pdf/">JPG to PDF</a><a href="/resize-image/">Resize image</a><a href="/sign-pdf/">Sign PDF</a><a href="/protect-pdf/">Protect PDF</a><a href="/pdf-to-word/">PDF to Word</a><a href="/heic-to-jpg/">HEIC to JPG</a><a href="/rotate-pdf/">Rotate PDF</a><a href="/watermark-pdf/">Watermark PDF</a><a href="/combine-excel/">Combine Excel</a><a href="/unlock-pdf/">Unlock PDF</a></div></div></nav>
 <footer class="foot">
   <div class="wrap foot-in">
     <span class="brand small"><img src="img/logo.svg" alt="" width="20" height="20">FilesBolt</span>
@@ -485,7 +491,12 @@
 </footer>
 
 <script>
-  // Android: link and version come from android.json, which each Android release updates.
+  // Mac: link and version come from mac.json, which each Mac release updates.
+fetch("/mac.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
+  document.querySelectorAll("[data-mac]").forEach(function (a) { if (/^https:\/\/github\.com\/harshil-bansal\//.test(j.url || "")) a.href = j.url; });
+  document.querySelectorAll("[data-mac-ver]").forEach(function (x) { if (j.version) x.textContent = " (" + j.version + ")"; });
+}).catch(function () {});
+// Android: link and version come from android.json, which each Android release updates.
 fetch("/android.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
   document.querySelectorAll("[data-android]").forEach(function (a) { if (/^https:\/\/github\.com\/harshil-bansal\//.test(j.url || "")) a.href = j.url; });
   document.querySelectorAll("[data-android-ver]").forEach(function (x) { if (j.version) x.textContent = " (" + j.version + ")"; });
