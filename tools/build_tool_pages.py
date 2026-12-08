@@ -327,7 +327,17 @@ def page(slug, p):
     <p>{p['intro']}</p>{anim_html(slug)}
     <h2>How to do it</h2>
     <ol>{steps}</ol>{demo_html(slug)}
-    <p><a class="btn" href="/#download">Download FilesBolt for Windows</a></p>
+    <p><a class="btn" id="tool-dl" href="/#download">Download FilesBolt for Windows</a></p>
+    <script>
+    (function () {{   // phones and Macs: the button points to their own download
+      var ua = navigator.userAgent, en = /^en/.test(document.documentElement.lang), a = document.getElementById("tool-dl");
+      var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+      var d = ios ? ["https://apps.apple.com/app/id6839746768", "Get FilesBolt on the App Store"]
+        : /Android/.test(ua) ? ["https://play.google.com/store/apps/details?id=com.filesbolt.app", "Get FilesBolt on Google Play"]
+        : /Macintosh|Mac OS X/.test(ua) ? ["/#download", "Download FilesBolt for Mac"] : null;
+      if (d && a) {{ a.href = d[0]; if (en) a.textContent = d[1]; }}
+    }})();
+    </script>
     <h2>Why offline?</h2>
     <p>Online PDF websites make you upload your files to their servers. FilesBolt does the same jobs on your own computer, so
     your contracts, IDs and invoices never leave it. It works without internet, with no file size limits and no waiting for uploads.</p>

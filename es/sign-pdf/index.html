@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="es" href="https://filesbolt.com/es/sign-pdf/">
 <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
 <link rel="icon" type="image/svg+xml" href="/img/logo.svg">
-<link rel="stylesheet" href="/style.css?v=20261207b">
+<link rel="stylesheet" href="/style.css?v=20261208a">
 <link rel="alternate" type="application/rss+xml" title="FilesBolt updates" href="/updates/feed.xml">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "HowTo", "name": "Firma y rellena PDF en tu PC", "step": [{"@type": "HowToStep", "position": 1, "text": "Clic derecho en el PDF: FilesBolt → Edit and sign."}, {"@type": "HowToStep", "position": 2, "text": "Añade tu firma, texto o fecha."}, {"@type": "HowToStep", "position": 3, "text": "Guarda: aparece una copia _edited junto al original."}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Se sube mi firma?", "acceptedAnswer": {"@type": "Answer", "text": "No. Solo se guarda en tu PC para reutilizarla."}}]}]}</script>
 </head>
@@ -50,7 +50,17 @@
       </div>
     </figure>
     <script src="/demo.js" defer></script>
-    <p><a class="btn" href="/#download">Descargar FilesBolt para Windows</a></p>
+    <p><a class="btn" id="tool-dl" href="/#download">Descargar FilesBolt para Windows</a></p>
+    <script>
+    (function () {   // phones and Macs: the button points to their own download
+      var ua = navigator.userAgent, en = /^en/.test(document.documentElement.lang), a = document.getElementById("tool-dl");
+      var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+      var d = ios ? ["https://apps.apple.com/app/id6839746768", "Get FilesBolt on the App Store"]
+        : /Android/.test(ua) ? ["https://play.google.com/store/apps/details?id=com.filesbolt.app", "Get FilesBolt on Google Play"]
+        : /Macintosh|Mac OS X/.test(ua) ? ["/#download", "Download FilesBolt for Mac"] : null;
+      if (d && a) { a.href = d[0]; if (en) a.textContent = d[1]; }
+    })();
+    </script>
     <h2>¿Por qué sin conexión?</h2>
     <p>Las webs de PDF en línea te hacen subir tus archivos a sus servidores. FilesBolt hace lo mismo en tu propio ordenador, así que tus contratos, documentos de identidad y facturas no salen de él. Funciona sin internet.</p>
     <h2>Preguntas</h2>

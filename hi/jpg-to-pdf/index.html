@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="es" href="https://filesbolt.com/es/jpg-to-pdf/">
 <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
 <link rel="icon" type="image/svg+xml" href="/img/logo.svg">
-<link rel="stylesheet" href="/style.css?v=20261207b">
+<link rel="stylesheet" href="/style.css?v=20261208a">
 <link rel="alternate" type="application/rss+xml" title="FilesBolt updates" href="/updates/feed.xml">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "HowTo", "name": "फ़ोटो से PDF बनाएँ, बिना अपलोड किए", "step": [{"@type": "HowToStep", "position": 1, "text": "File Explorer में फ़ोटो चुनें।"}, {"@type": "HowToStep", "position": 2, "text": "राइट-क्लिक: FilesBolt → Convert to PDF (या Merge into one PDF)।"}, {"@type": "HowToStep", "position": 3, "text": "PDF फ़ोटो के पास सेव हो जाती है।"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "क्या iPhone की HEIC फ़ोटो चलेंगी?", "acceptedAnswer": {"@type": "Answer", "text": "हाँ, HEIC के साथ JPG, PNG, WEBP और TIFF भी।"}}]}]}</script>
 </head>
@@ -50,7 +50,17 @@
       </div>
     </figure>
     <script src="/demo.js" defer></script>
-    <p><a class="btn" href="/#download">Windows के लिए FilesBolt डाउनलोड करें</a></p>
+    <p><a class="btn" id="tool-dl" href="/#download">Windows के लिए FilesBolt डाउनलोड करें</a></p>
+    <script>
+    (function () {   // phones and Macs: the button points to their own download
+      var ua = navigator.userAgent, en = /^en/.test(document.documentElement.lang), a = document.getElementById("tool-dl");
+      var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+      var d = ios ? ["https://apps.apple.com/app/id6839746768", "Get FilesBolt on the App Store"]
+        : /Android/.test(ua) ? ["https://play.google.com/store/apps/details?id=com.filesbolt.app", "Get FilesBolt on Google Play"]
+        : /Macintosh|Mac OS X/.test(ua) ? ["/#download", "Download FilesBolt for Mac"] : null;
+      if (d && a) { a.href = d[0]; if (en) a.textContent = d[1]; }
+    })();
+    </script>
     <h2>ऑफ़लाइन क्यों?</h2>
     <p>ऑनलाइन PDF वेबसाइटें आपकी फ़ाइलें अपने सर्वर पर अपलोड करवाती हैं। FilesBolt यही काम आपके अपने कंप्यूटर पर करता है, इसलिए आपके दस्तावेज़, ID और बिल कहीं नहीं जाते। यह बिना इंटरनेट के भी चलता है।</p>
     <h2>सवाल</h2>
