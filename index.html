@@ -434,11 +434,11 @@
       </article>
       <article class="dl-card" data-os="android">
         <div class="dl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.4"/><path d="M10.5 18.5h3"/></svg></div>
-        <h3>Android <span class="beta">beta</span></h3>
-        <p class="dl-req">Android 10 or newer · <span data-android-ver>0.9.4</span></p>
+        <h3>Android</h3>
+        <p class="dl-req">Android 10 or newer · Free on Google Play</p>
         <p class="dl-what">Merge, compress, convert and sign on your phone, or share files to it from WhatsApp.</p>
-        <a class="btn dl-btn" href="https://github.com/harshil-bansal/filesbolt-site/releases/download/android-v0.7.0/FilesBolt-0.7.0.apk" data-android>Download for Android</a>
-        <p class="dl-how">Open the file on your phone. If Play Protect warns you, tap <em>More details</em>, then <em>Install anyway</em>.</p>
+        <a class="btn dl-btn" href="https://play.google.com/store/apps/details?id=com.filesbolt.app">Get it on Google Play</a>
+        <p class="dl-how">Install it from Google Play. Play keeps it up to date.</p>
       </article>
       <article class="dl-card" data-os="ios">
         <div class="dl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="12" height="16" rx="2"/><rect x="15.5" y="9" width="6" height="11" rx="1.6"/></svg></div>
@@ -516,7 +516,7 @@
   // The big button at the top: the visitor's own device too.
   var hero = document.getElementById("hero-dl"), meta = document.getElementById("hero-meta"), b = c && c.querySelector(".dl-btn");
   var other = { mac: ["Download for Mac", "data-mac", "For Macs with Apple silicon (M1 or newer)."],
-                android: ["Download for Android", "data-android", "For Android 10 or newer."],
+                android: ["Get it on Google Play", "", "For Android 10 or newer."],
                 ios: ["Download on the App Store", "", "For iPhone and iPad."] }[os];
   if (other && hero && b) {
     hero.removeAttribute("data-download");
