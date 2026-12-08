@@ -237,8 +237,8 @@
       <p class="lede">Merge, compress and convert PDFs, photos and Excel files without opening a website. FilesBolt works on your own PC, so your files are never uploaded anywhere.</p>
       <div class="cta">
         <p class="invite" data-invite hidden>A friend invited you. When you create your account in FilesBolt, enter invite code <strong data-invite-code></strong>.</p>
-        <a class="btn" href="#" data-download>Download for Windows</a>
-        <p class="cta-meta">Free during our launch, with every tool and no limits. For Windows 10 and 11.</p>
+        <a class="btn" href="#" data-download id="hero-dl">Download for Windows</a>
+        <p class="cta-meta" id="hero-meta">Free during our launch, with every tool and no limits. For Windows 10 and 11.</p>
       </div>
     </div>
 
@@ -513,6 +513,18 @@
     : /Android/.test(ua) ? "android" : /Macintosh|Mac OS X/.test(ua) ? "mac" : "win";
   var c = document.querySelector('.dl-card[data-os="' + os + '"]');
   if (c) { c.classList.add("you"); c.parentNode.insertBefore(c, c.parentNode.firstChild); }
+  // The big button at the top: the visitor's own device too.
+  var hero = document.getElementById("hero-dl"), meta = document.getElementById("hero-meta"), b = c && c.querySelector(".dl-btn");
+  var other = { mac: ["Download for Mac", "data-mac", "For Macs with Apple silicon (M1 or newer)."],
+                android: ["Download for Android", "data-android", "For Android 10 or newer."],
+                ios: ["Download on the App Store", "", "For iPhone and iPad."] }[os];
+  if (other && hero && b) {
+    hero.removeAttribute("data-download");
+    if (other[1]) hero.setAttribute(other[1], "");
+    hero.href = b.getAttribute("href");
+    hero.textContent = other[0];
+    meta.innerHTML = "Free during our launch, with every tool. " + other[2] + ' <a href="#download">Other devices</a>';
+  }
 })();
 // Mac: link and version come from mac.json, which each Mac release updates.
 fetch("/mac.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
