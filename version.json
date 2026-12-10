@@ -1,7 +1,8 @@
 {
-  "version": "0.4.62",
-  "url": "https://github.com/harshil-bansal/filesbolt-site/releases/download/v0.4.62/FilesBolt-Setup-0.4.62.exe",
-  "size": 61068991,
-  "sha256": "6efa4f57159751dd68ac0c7df6d0a87b86bc7a1bcef1c15c9f97239a36e4921e",
-  "notes": "New tools: exam and form photos, passport photos, make a PDF smaller than a size, compare two PDFs and clean up scans.\nNew: watch folders, so new files in a folder are done for you automatically.\nBug fixes and improvements."
+  "version": "0.4.65",
+  "url": "https://github.com/harshil-bansal/filesbolt-site/releases/download/v0.4.65/FilesBolt-Setup-0.4.65.exe",
+  "size": 61120120,
+  "sha256": "effc8adf2e1363c4268c8d864958337b096590ac7aad66185823e85cf377e67f",
+  "sig": "MLmTmLx9il1AriZy+A1az4D4mFhXAWDKmsT862KcJK6YDrHEdkkZV5VIFVyN4JmmKrR+n2AdZZFk6ZTjtBL7BQ==",
+  "notes": "Fixes a crash that could happen a few seconds after opening FilesBolt.\nOpens .jfif photos too, plus bug fixes and improvements."
 }

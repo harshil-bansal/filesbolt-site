@@ -1,5 +1,10 @@
 [
  {
+  "version": "0.4.65",
+  "date": "2026-12-10",
+  "notes": "Fixes a crash that could happen a few seconds after opening FilesBolt.\nOpens .jfif photos too, plus bug fixes and improvements."
+ },
+ {
   "version": "0.4.62",
   "date": "2026-11-29",
   "notes": "New tools: exam and form photos, passport photos, make a PDF smaller than a size, compare two PDFs and clean up scans.\nNew: watch folders, so new files in a folder are done for you automatically.\nBug fixes and improvements."
