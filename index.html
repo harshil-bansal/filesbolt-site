@@ -431,6 +431,7 @@
         <p class="dl-what">The same desktop app, with Quick Actions in Finder's right-click menu.</p>
         <a class="btn dl-btn" href="https://github.com/harshil-bansal/filesbolt-site/releases/download/mac-v0.4.64/FilesBolt-0.4.64-mac.dmg" data-mac>Download for Mac</a>
         <p class="dl-how">Open the file, drag FilesBolt into Applications and open it. If macOS asks, click <em>Open</em>.</p>
+        <p class="dl-how">Older Mac with an Intel chip (macOS 15 or newer)? <a href="https://github.com/harshil-bansal/filesbolt-site/releases/download/mac-intel-v0.4.65/FilesBolt-0.4.65-mac-intel.dmg" data-mac-intel>Download the Intel version</a></p>
       </article>
       <article class="dl-card" data-os="android">
         <div class="dl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.4"/><path d="M10.5 18.5h3"/></svg></div>
@@ -530,6 +531,9 @@
 fetch("/mac.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
   document.querySelectorAll("[data-mac]").forEach(function (a) { if (/^https:\/\/github\.com\/harshil-bansal\//.test(j.url || "")) a.href = j.url; });
   document.querySelectorAll("[data-mac-ver]").forEach(function (x) { if (j.version) x.textContent = j.version; });
+}).catch(function () {});
+fetch("/mac-intel.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
+  document.querySelectorAll("[data-mac-intel]").forEach(function (a) { if (/^https:\/\/github\.com\/harshil-bansal\//.test(j.url || "")) a.href = j.url; });
 }).catch(function () {});
 // Android: link and version come from android.json, which each Android release updates.
 fetch("/android.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
