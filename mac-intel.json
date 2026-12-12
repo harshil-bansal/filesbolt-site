@@ -1,0 +1,9 @@
+{
+  "version": "0.4.65",
+  "code": 465,
+  "url": "https://github.com/harshil-bansal/filesbolt-site/releases/download/mac-intel-v0.4.65/FilesBolt-0.4.65-mac-intel.dmg",
+  "size": 79886101,
+  "sha256": "eec3fb24e34fdb47f0ab11748963fcf30019cd82e061a130fa97eedca1767cd2",
+  "sig": "6PaaEyluS3q3mJkEYGycqDsjzAxf1G+TzDyP1R3qW0XiKlEjIMRAPVw8csy7OmbOuXUmzueRVTJG7em6JnijCg==",
+  "notes": "FilesBolt for Intel Macs.\nBug fixes and improvements."
+}
