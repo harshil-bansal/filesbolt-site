@@ -1,9 +1,9 @@
 {
-  "version": "0.4.64",
-  "code": 464,
-  "url": "https://github.com/harshil-bansal/filesbolt-site/releases/download/mac-v0.4.64/FilesBolt-0.4.64-mac.dmg",
-  "size": 84765376,
-  "sha256": "1b1d5cce1b3244908009e36e57aa86a244ea473356d4e38c8b187a70213e386e",
-  "sig": "JmrridogY0PQjDPh731rsqOfs0XXeFOXdOQSgqCm4DtTatYqZwLLum9pD/nnOJDK9LpYXgpOE3vIE3M7qElsAA==",
-  "notes": "FilesBolt for Mac is now verified by Apple, so it opens without a security warning. Also opens .jfif photos."
+  "version": "0.4.65",
+  "code": 465,
+  "url": "https://github.com/harshil-bansal/filesbolt-site/releases/download/mac-v0.4.65/FilesBolt-0.4.65-mac.dmg",
+  "size": 74965255,
+  "sha256": "5e273296859783c5cac04b048e70994ab22e28964fdfb39b5eac1b7b2833c079",
+  "sig": "S5zwptO5WxyrqVcm+awjoKhgK8LUoQNlSdPDu/aoRTSPxMCyCN8JPuIs86xG6lCQ/6FjZhdgkrSZ9LkwoMPZCQ==",
+  "notes": "FilesBolt is now right in Finder's right-click menu, with every tool.\nBug fixes and improvements."
 }
